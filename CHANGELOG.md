@@ -36,3 +36,9 @@
 - Fix cached app-shell navigation for root/index.html with query strings; leave unknown routes and cross-origin/non-GET requests to the browser.
 - Return an explicit network error if the shell is not cached; preserve the 18 existing precache entries and isolate cache version updates.
 - Add 16 reproducible Node mock Service Worker regression tests. No visual, data schema, manifest or inline HTML changes; device acceptance remains pending.
+
+## RC.10 candidate — Baby Companion UI
+- Banner carousel controls inside the image with translucent white background, no extra footer.
+- High-contrast calendar ribbons with actual special-day names; short labels on narrow displays, full details on selected day.
+- Two-column weight card and interactive decorative 3D ellipsoid character, 360° manual rotation, tap messages, optional due-date setting and birth-date priority. Not a clinical depiction or measurement; no care schema changes.
+- New PWA cache version; inline script CSP hashes updated. Standalone_Preview.html remains RC.8 (connector returned empty content for large file); website is the scope of this update.

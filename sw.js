@@ -1,4 +1,4 @@
-const CACHE='baby-care-v10rc9-shell-1';
+const CACHE='baby-care-v10rc10-companion-1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./assets/icons/bag.webp','./assets/icons/book.webp','./assets/icons/calendar.webp','./assets/icons/dashboard.webp','./assets/icons/diaper.webp','./assets/icons/health.webp','./assets/icons/milk.webp','./assets/icons/sleep.webp','./assets/icons/users.webp','./assets/visuals/asian-family.webp','./assets/visuals/banner-calendar.webp','./assets/visuals/banner-health.webp','./assets/visuals/banner-book.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith('baby-care-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
