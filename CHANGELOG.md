@@ -42,3 +42,6 @@
 - High-contrast calendar ribbons with actual special-day names; short labels on narrow displays, full details on selected day.
 - Two-column weight card and interactive decorative 3D ellipsoid character, 360° manual rotation, tap messages, optional due-date setting and birth-date priority. Not a clinical depiction or measurement; no care schema changes.
 - New PWA cache version; inline script CSP hashes updated. Standalone_Preview.html remains RC.8 (connector returned empty content for large file); website is the scope of this update.
+
+## RC.11 candidate — Little Sprout
+- Replace procedural canvas renderer in the active UI with the approved 11-view photo turntable, touch/pointer/keyboard rotation and tap messages. Local WebP atlas import with dimension validation and persistence; automatic load of bundled atlas when present. The binary atlas and GLB are delivered separately; no bundled image is claimed on the branch yet. No care-data change. Pregnancy date label retained; character does not represent actual fetal anatomy. RC.10 visual layout retained. Standalone remains old.
