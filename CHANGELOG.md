@@ -31,3 +31,8 @@
 
 ## RC.8
 - Replaced three vector banner scenes with the exact three approved generated photos, optimized WebP (1280 px wide; ~202 KB total). Existing family banner, titles, CTA, layout, controls and auto-scroll retained. Responsive crop and color overlay, dark mode, offline assets and embedded standalone preview updated.
+
+## RC.9 candidate — offline shell hardening
+- Fix cached app-shell navigation for root/index.html with query strings; leave unknown routes and cross-origin/non-GET requests to the browser.
+- Return an explicit network error if the shell is not cached; preserve the 18 existing precache entries and isolate cache version updates.
+- Add 16 reproducible Node mock Service Worker regression tests. No visual, data schema, manifest or inline HTML changes; device acceptance remains pending.

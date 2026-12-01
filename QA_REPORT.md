@@ -19,3 +19,6 @@ File navigation is blocked by test environment; used set_content with simulated 
 
 ## RC.8 verification
 20 mock-DOM logic checks passed in each of main and standalone (40 total). Both scripts parse; CSP hashes recalculated; binary Git blob SHAs verified against local optimized WebP assets. Actual browser visual QA and mobile/PWA install remain untested. No change to care data or backend.
+
+## RC.9 candidate — Service Worker regression (2026-12-01)
+Baseline: main 408805b. Run `node --test tests/sw.test.cjs` (Node 20+). Local Node 22 mock Service Worker harness: RC.8 10/16; candidate 16/16. Baseline failures include offline shell query URLs, unknown navigation interception, missing cached shell returning undefined, and expected cache revision assertion. Cache and network are simulated, not real browser or image decoding tests. JavaScript syntax check passed. Production hostname could not be resolved from the test container; Chromium local HTTP navigation returned ERR_BLOCKED_BY_ADMINISTRATOR. Actual desktop/mobile visual QA, offline installation, storage persistence and device acceptance remain open. The index and standalone HTML, embedded scripts/CSP, artwork, and stored care data schema are unchanged. No new cloud or paid services. Visible application version remains RC.8 until release acceptance.
