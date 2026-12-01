@@ -28,3 +28,6 @@
 - Line-chart dashboard icon; stacked mobile shortcut icons/labels.
 - Three themed vector editorial illustrations with overlay, original family photo unchanged. No new photographic assets.
 - Banner autoplay roughly 7 seconds; pause control, hover/focus/interaction, visibility and reduced-motion/dark checks.
+
+## RC.8
+- Replaced three vector banner scenes with the exact three approved generated photos, optimized WebP (1280 px wide; ~202 KB total). Existing family banner, titles, CTA, layout, controls and auto-scroll retained. Responsive crop and color overlay, dark mode, offline assets and embedded standalone preview updated.

@@ -16,3 +16,6 @@ File navigation is blocked by test environment; used set_content with simulated 
 
 ## RC.7 verification
 27 mock-DOM logic checks passed: scenes, calendar labels, lunar and holiday, trend icon, navigation, autoplay eligibility and pause conditions, nine screens, widget catalog. Both scripts parsed and prior CSP hashes verified; new hashes computed. Actual browser layout, scrolling, SVG appearance, PWA and devices not tested. Three illustrations are not photographs.
+
+## RC.8 verification
+20 mock-DOM logic checks passed in each of main and standalone (40 total). Both scripts parse; CSP hashes recalculated; binary Git blob SHAs verified against local optimized WebP assets. Actual browser visual QA and mobile/PWA install remain untested. No change to care data or backend.
