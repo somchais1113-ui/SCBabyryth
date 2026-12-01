@@ -15,3 +15,5 @@ RC.5: Thai calendar (lunar data 2569–2570 only), equal banners, weight chart o
 RC.6: Home → ปรับแต่ง to show/hide, reorder and choose widget size; layout stored per selected caregiver in the current browser, not synced or included in data backup. Banner, primary quick record and active sleep timer remain visible. Chrome tab favicon uses existing app icon.
 
 RC.7: aligned Thai calendar labels, line graph icon, spaced mobile shortcuts, themed vector banner scenes and optional autoplay. Original family photo preserved; no schema changes.
+
+RC.8: approved photorealistic banner assets replace three vector scenes, original family image and behavior unchanged.
