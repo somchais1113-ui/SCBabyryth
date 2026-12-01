@@ -26,6 +26,30 @@ const cases=[
  ['book image','./assets/visuals/banner-book.webp','no-cors','GET','cache'],
  ['knowledge engine page','./knowledge-engine.html','navigate','GET','cache'],
  ['knowledge engine script','./src/knowledge-engine.js','no-cors','GET','cache'],
+ ['article safe-sleep.svg','./assets/articles/safe-sleep.svg','no-cors','GET','cache'],
+ ['article feeding.svg','./assets/articles/feeding.svg','no-cors','GET','cache'],
+ ['article complementary.svg','./assets/articles/complementary.svg','no-cors','GET','cache'],
+ ['article milestones.svg','./assets/articles/milestones.svg','no-cors','GET','cache'],
+ ['article responsive.svg','./assets/articles/responsive.svg','no-cors','GET','cache'],
+ ['article fever.svg','./assets/articles/fever.svg','no-cors','GET','cache'],
+ ['article pink-book.svg','./assets/articles/pink-book.svg','no-cors','GET','cache'],
+ ['article formula.svg','./assets/articles/formula.svg','no-cors','GET','cache'],
+ ['article choking.svg','./assets/articles/choking.svg','no-cors','GET','cache'],
+ ['article crying.svg','./assets/articles/crying.svg','no-cors','GET','cache'],
+ ['article play.svg','./assets/articles/play.svg','no-cors','GET','cache'],
+ ['article screening.svg','./assets/articles/screening.svg','no-cors','GET','cache'],
+ ['article hunger.svg','./assets/articles/hunger.svg','no-cors','GET','cache'],
+ ['article bottle.svg','./assets/articles/bottle.svg','no-cors','GET','cache'],
+ ['article iron.svg','./assets/articles/iron.svg','no-cors','GET','cache'],
+ ['article avoid-food.svg','./assets/articles/avoid-food.svg','no-cors','GET','cache'],
+ ['article solid-ready.svg','./assets/articles/solid-ready.svg','no-cors','GET','cache'],
+ ['article tummy.svg','./assets/articles/tummy.svg','no-cors','GET','cache'],
+ ['article read-play.svg','./assets/articles/read-play.svg','no-cors','GET','cache'],
+ ['article two-year.svg','./assets/articles/two-year.svg','no-cors','GET','cache'],
+ ['article home-safety.svg','./assets/articles/home-safety.svg','no-cors','GET','cache'],
+ ['article urgent.svg','./assets/articles/urgent.svg','no-cors','GET','cache'],
+ ['article postnatal.svg','./assets/articles/postnatal.svg','no-cors','GET','cache'],
+ ['article parent-mood.svg','./assets/articles/parent-mood.svg','no-cors','GET','cache'],
  ['unknown navigation not intercepted','./missing','navigate','GET',null],
  ['unknown resource not intercepted','./missing.js','no-cors','GET',null],
  ['cross-origin not intercepted','https://other.test/','navigate','GET',null],
@@ -36,4 +60,4 @@ for(const [name,url,mode,method,kind] of cases)test(name,async()=>{const h=harne
 test('online navigation remains network-first',async()=>{const h=harness({online:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'network')});
 test('subdirectory scope supports query navigation',async()=>{const h=harness({scope:'https://example.test/baby/'});await h.init();assert.equal((await h.request('./index.html?q=1')).kind,'cache')});
 test('missing cached shell returns network error, never undefined',async()=>{const h=harness({empty:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'error');assert.equal((await h.request('./')).kind,'error')});
-test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,20);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc14/)});
+test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,44);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc15/)});

@@ -58,3 +58,8 @@
 - Expand all 24 existing articles with 4 topic-specific sections and 8 original educational points each (96 sections, 192 points). Keep original summaries, article IDs, existing body, sources, age filters, saved/read states and care data.
 - Add related private knowledge module pointers where applicable and selected official source links. No uploaded PDF text or corpus committed. Content is educational editorial synthesis, not clinically reviewed. Retain high-risk warnings; no medicine dosing or diagnostic automation.
 - Scope reading styles to article modal; preserve knowledge card list. Update CSP, manifest and cache version.
+
+## RC.15 candidate — Child Profile & Topic Illustrations
+- Right header child profile: Thai name, English name, optional locally resized JPEG photo; retains family settings via profile dialog and desktop settings. App brand stays on left. Backward-compatible backup validation for optional profile fields; no upload or sync.
+- Hide redundant sidebar quick-record button at desktop >=1024px, retain main quick-record and mobile navigation.
+- Add 24 original topic-specific pastel SVG illustrations (not photographs), reused for each article cover, precached offline. Existing RC.14 article content and states unchanged.
