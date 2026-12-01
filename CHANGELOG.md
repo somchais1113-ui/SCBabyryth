@@ -22,3 +22,9 @@
 - 16 configurable Home widgets, 11 enabled by default. Show/hide, reorder, choose full/half row on tablet/desktop, reset. Local per-caregiver settings; fixed banner, primary quick record and active sleep timer.
 - Reuse existing brand favicon and PWA icons. Desktop pointer hover/focus and reduced-motion-aware lift/press feedback.
 - No care schema change, cloud, camera or notification changes. Widget preferences are browser-local and not included in care backup.
+
+## RC.7
+- Aligned calendar day labels: green Buddhist observance and apricot important-day labels above dates; lunar data unchanged.
+- Line-chart dashboard icon; stacked mobile shortcut icons/labels.
+- Three themed vector editorial illustrations with overlay, original family photo unchanged. No new photographic assets.
+- Banner autoplay roughly 7 seconds; pause control, hover/focus/interaction, visibility and reduced-motion/dark checks.
