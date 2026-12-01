@@ -45,3 +45,8 @@
 
 ## RC.11 candidate — Little Sprout
 - Replace procedural canvas renderer in the active UI with the approved 11-view photo turntable, touch/pointer/keyboard rotation and tap messages. Local WebP atlas import with dimension validation and persistence; automatic load of bundled atlas when present. The binary atlas and GLB are delivered separately; no bundled image is claimed on the branch yet. No care-data change. Pregnancy date label retained; character does not represent actual fetal anatomy. RC.10 visual layout retained. Standalone remains old.
+
+## RC.12 candidate — Panoramic Hero
+- Scope home hero in its own responsive row: target 75:25 on desktop with minimum quick-record width; retain stacked mobile layout and other widget grid.
+- Replace four carousel dot controls with a compact slide counter (01 / 04) and retain previous/next, play/pause, swipe and keyboard navigation. White 10% overlay inside banner.
+- Keep all photos, wording, CTA, care data and Little Sprout functionality. Sync HTML meta CSP with Vercel CSP, bump offline cache and manifest version. Existing RC.11 missing bundled photo atlas remains pending; standalone unchanged.

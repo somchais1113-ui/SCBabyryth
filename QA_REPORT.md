@@ -30,3 +30,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.11 candidate
 12/12 isolated JavaScript checks: angle wrapping, nearest frames, tile dimensions, image validation, CSP, retained growth and banners. Script parses. Actual browser/device interaction and production release unverified. Source supports bundled asset at assets/baby/little-sprout-turntable.webp or local import; binary not committed in this change. No 3D mesh is loaded by the website: visual rotation uses still frames.
+
+## RC.12 candidate
+12/12 isolated source/logic checks: counter formatting and state synchronization, no active dot buttons, retained navigation/photo paths/Little Sprout, responsive hero source rules, CSP meta/header hash alignment, cache revision. JS parses. Not a real browser visual or device test. No production changes.
