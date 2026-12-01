@@ -39,3 +39,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.14 candidate — 2026-12-01
 32 isolated source/render-logic checks passed, including all 24 article detail outputs (4 sections, 8 points each), original IDs/body unchanged, save/read markers, CSP, cache and private knowledge navigation. JS syntax parsed. Source review targeted official pages for high-risk and selected other topics, not exhaustive claim-by-claim clinical validation. Private document module references are related-reading pointers, not clinical endorsements. Browser visual/device QA, standalone update and release remain pending.
+
+## RC.15 candidate
+36 isolated source/validation/render checks passed: backward-compatible backup, photo validation, all 24 unique mapped SVGs with offline paths, retained settings/quick actions/article content, CSP and cache count. JavaScript parsed. Actual browser image decoding, device visual QA, photo picker and restore in browser, and production release not tested. No private photo committed. Standalone remains unchanged.
