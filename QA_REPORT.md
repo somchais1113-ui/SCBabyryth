@@ -42,3 +42,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.15 candidate
 36 isolated source/validation/render checks passed: backward-compatible backup, photo validation, all 24 unique mapped SVGs with offline paths, retained settings/quick actions/article content, CSP and cache count. JavaScript parsed. Actual browser image decoding, device visual QA, photo picker and restore in browser, and production release not tested. No private photo committed. Standalone remains unchanged.
+
+## RC.16 candidate
+48/48 topic icon/cover path and precache mapping checks passed. All 48 binary WebP blobs transferred with Git blob SHA-1 matched against locally prepared assets; total 427466 bytes. Inline script and service-worker/test syntax parsed, CSP hash aligned, 68 precache entries. Native browser visual QA, actual device/offline tests, standalone and production release remain pending. Images are illustrative AI artwork, not clinically validated demonstrations.

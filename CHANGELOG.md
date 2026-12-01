@@ -63,3 +63,7 @@
 - Right header child profile: Thai name, English name, optional locally resized JPEG photo; retains family settings via profile dialog and desktop settings. App brand stays on left. Backward-compatible backup validation for optional profile fields; no upload or sync.
 - Hide redundant sidebar quick-record button at desktop >=1024px, retain main quick-record and mobile navigation.
 - Add 24 original topic-specific pastel SVG illustrations (not photographs), reused for each article cover, precached offline. Existing RC.14 article content and states unchanged.
+
+## RC.16 candidate — Premium Visual Knowledge
+- Replace all 24 article-card illustrations and 24 article detail banners with AI-generated realistic-style artwork, optimized to WebP (192×192 icons; 640×360 banners). Banners are derived from the corresponding topic artwork with soft background extensions, not independent photo shoots. Postnatal artwork cropped to recovery supplies to avoid depicting unsafe hot drinks near a sleeping baby. Illustrations are not clinical demonstrations.
+- Add 48 verified image files and map them by existing article ID; update PWA cache, manifest and CSP. Keep RC.14 article text, sources, saved/read states, profile and all other features unchanged.
