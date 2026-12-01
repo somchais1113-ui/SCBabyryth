@@ -67,3 +67,6 @@
 ## RC.16 candidate — Premium Visual Knowledge
 - Replace all 24 article-card illustrations and 24 article detail banners with AI-generated realistic-style artwork, optimized to WebP (192×192 icons; 640×360 banners). Banners are derived from the corresponding topic artwork with soft background extensions, not independent photo shoots. Postnatal artwork cropped to recovery supplies to avoid depicting unsafe hot drinks near a sleeping baby. Illustrations are not clinical demonstrations.
 - Add 48 verified image files and map them by existing article ID; update PWA cache, manifest and CSP. Keep RC.14 article text, sources, saved/read states, profile and all other features unchanged.
+
+## RC.17 candidate — Full Bleed Knowledge
+- Reframe all 24 article cover WebPs to full-bleed 720×480 (3:2) without blurred side padding. Preserve all 24 approved icon files byte-for-byte and unchanged icon rendering. Remove overlaid photo captions from article and knowledge hero banners; simplify repetitive disclaimer copy while retaining compact educational/non-clinical notice and urgent safety guidance in body. Article sources and content retained. Update CSP and cache revision.

@@ -45,3 +45,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.16 candidate
 48/48 topic icon/cover path and precache mapping checks passed. All 48 binary WebP blobs transferred with Git blob SHA-1 matched against locally prepared assets; total 427466 bytes. Inline script and service-worker/test syntax parsed, CSP hash aligned, 68 precache entries. Native browser visual QA, actual device/offline tests, standalone and production release remain pending. Images are illustrative AI artwork, not clinically validated demonstrations.
+
+## RC.17 candidate
+48 isolated render checks: all 24 icon HTML outputs unchanged and all 24 cover paths mapped to new asset, with 720×480 dimensions and no image caption. All 24 new WebP blob SHA values verified at transfer; local crop contact sheet inspected. JS and service worker syntax parsed. Browser/device visual QA and production release pending. No article medical facts changed.
