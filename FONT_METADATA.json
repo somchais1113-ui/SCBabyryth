@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Thin",
+    "weight": 250,
+    "fsType": 4,
+    "Thai": true
+  },
+  {
+    "name": "Light",
+    "weight": 300,
+    "fsType": 4,
+    "Thai": true
+  },
+  {
+    "name": "Text",
+    "weight": 400,
+    "fsType": 4,
+    "Thai": true
+  },
+  {
+    "name": "Medium",
+    "weight": 500,
+    "fsType": 4,
+    "Thai": true
+  },
+  {
+    "name": "SemiBold",
+    "weight": 600,
+    "fsType": 4,
+    "Thai": true
+  },
+  {
+    "name": "Bold",
+    "weight": 700,
+    "fsType": 4,
+    "Thai": true
+  }
+]

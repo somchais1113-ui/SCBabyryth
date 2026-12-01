@@ -1,0 +1,241 @@
+{
+  "mode": "Chromium set_content harness; LocalStorage and storage event simulated; browser file upload/download, CSP, viewport; localhost navigation blocked by administrator, real PWA and physical devices untested",
+  "results": [
+    {
+      "test": "App renders under CSP",
+      "pass": true
+    },
+    {
+      "test": "Simulated storage accessible",
+      "pass": true
+    },
+    {
+      "test": "9 master assets loaded",
+      "pass": true
+    },
+    {
+      "test": "24 articles",
+      "pass": true
+    },
+    {
+      "test": "Legacy backup accepted",
+      "pass": true
+    },
+    {
+      "test": "Invalid JSON rejected",
+      "pass": true
+    },
+    {
+      "test": "Unknown version rejected",
+      "pass": true
+    },
+    {
+      "test": "Injected ID rejected",
+      "pass": true
+    },
+    {
+      "test": "Duplicate ID rejected",
+      "pass": true
+    },
+    {
+      "test": "External photo URL rejected",
+      "pass": true
+    },
+    {
+      "test": "Feeding UI saved",
+      "pass": true
+    },
+    {
+      "test": "Persisted after simulated reload",
+      "pass": true
+    },
+    {
+      "test": "Dashboard reflects feeding",
+      "pass": true
+    },
+    {
+      "test": "Seven recurring events",
+      "pass": true
+    },
+    {
+      "test": "Growth persisted",
+      "pass": true
+    },
+    {
+      "test": "Expense persisted",
+      "pass": true
+    },
+    {
+      "test": "Bookmark persisted",
+      "pass": true
+    },
+    {
+      "test": "Actual backup downloaded",
+      "pass": true
+    },
+    {
+      "test": "Invalid file UI retains data",
+      "pass": true
+    },
+    {
+      "test": "Restore preview before write",
+      "pass": true
+    },
+    {
+      "test": "Restore requires confirmation",
+      "pass": true
+    },
+    {
+      "test": "Actual backup restored",
+      "pass": true
+    },
+    {
+      "test": "Quota failure rollback and draft",
+      "pass": true
+    },
+    {
+      "test": "Save recovery clears warning",
+      "pass": true
+    },
+    {
+      "test": "Simulated storage event locks old tab",
+      "pass": true
+    },
+    {
+      "test": "Stale write blocked",
+      "pass": true
+    },
+    {
+      "test": "Reload logic resolves conflict",
+      "pass": true
+    },
+    {
+      "test": "Corrupt storage protected",
+      "pass": true
+    },
+    {
+      "test": "Corrupt original not overwritten",
+      "pass": true
+    },
+    {
+      "test": "Corrupt storage recoverable",
+      "pass": true
+    },
+    {
+      "test": "CSP blocks inline injection",
+      "pass": true
+    },
+    {
+      "test": "Reset requires typed confirmation",
+      "pass": true
+    },
+    {
+      "test": "320px home no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px care no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px schedule no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px lists no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px dashboard no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px knowledge no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px childhealth no overflow",
+      "pass": true
+    },
+    {
+      "test": "320px family no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px home no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px care no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px schedule no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px lists no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px dashboard no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px knowledge no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px childhealth no overflow",
+      "pass": true
+    },
+    {
+      "test": "390px family no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px home no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px care no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px schedule no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px lists no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px dashboard no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px knowledge no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px childhealth no overflow",
+      "pass": true
+    },
+    {
+      "test": "430px family no overflow",
+      "pass": true
+    },
+    {
+      "test": "Dark mode",
+      "pass": true
+    },
+    {
+      "test": "No JS runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "console_errors": [
+    "Executing inline script violates the following Content Security Policy directive 'script-src 'sha256-lGsT/YXmOmQMWbMfeX/sG4ewjlClXsG9o3JlWapm52w=''. Either the 'unsafe-inline' keyword, a hash ('sha256-CUC+XGzw4IciiQmksjNW7n4pg8sUtoywQnDCihf/gPA='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+  ]
+}

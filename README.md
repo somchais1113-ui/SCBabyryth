@@ -1,0 +1,2 @@
+# BABY CARE V1.0 RC.2 — Sukhumvit Set
+Private local preview only. Open Standalone_Preview.html. UI font: Sukhumvit Set; brand signature remains Playwrite VN. Fonts embedded in HTML, not separately distributed. Uploaded Sukhumvit Set fonts report fsType 4 (Preview & Print embedding); permission for interactive web/app embedding and redistribution has not been established. Verify licence or replace with licensed webfonts before any deployment. Existing local storage key and all JS retained. No cloud connection or device QA.
