@@ -53,3 +53,8 @@
 
 ## RC.13 candidate — Knowledge Engine V1.0
 - Add private local JSON corpus import, module and result-type filters, Thai text retrieval, original FAQ/page evidence and local corpus removal. Separate from care data; no AI inference or network requests. Public repo contains no uploaded corpus content. New navigation link in Knowledge Library; RC.12 visuals retained. PWA caches the viewer code, not the private corpus.
+
+## RC.14 candidate — Deep Dive article edition
+- Expand all 24 existing articles with 4 topic-specific sections and 8 original educational points each (96 sections, 192 points). Keep original summaries, article IDs, existing body, sources, age filters, saved/read states and care data.
+- Add related private knowledge module pointers where applicable and selected official source links. No uploaded PDF text or corpus committed. Content is educational editorial synthesis, not clinically reviewed. Retain high-risk warnings; no medicine dosing or diagnostic automation.
+- Scope reading styles to article modal; preserve knowledge card list. Update CSP, manifest and cache version.
