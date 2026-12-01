@@ -8,3 +8,5 @@ File navigation is blocked by test environment; used set_content with simulated 
 
 ## RC.5 verification
 19 deterministic checks: lunar anchors, out-of-range, weekend colors, Father’s Day, SHA-256 known vector. Both scripts parsed with JavaScript Function constructor and original CSP hash verified before updating. Actual browser layout, PWA install, camera and real devices NOT tested in this round. Sources: https://myhora.com/calendar/thai-2569.aspx and https://myhora.com/calendar/thai-2570.aspx ; cross-check Buddhist observances with Thai PBS and published 2027 calendar dates. Important dates are not a comprehensive official holiday schedule.
+
+20 mock-DOM render checks passed on final index script (all nine screens, home and dashboard weight chart from records, empty state, calendar selected date/important-day index, metric preservation, monitor disconnected and dark-mode rendering/navigation). Mock DOM is not browser layout or end-to-end test. No actual browser/device QA performed.
