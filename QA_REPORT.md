@@ -36,3 +36,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.13 candidate
 18/18 isolated source/schema/search checks on a synthetic fixture passed; existing JS parses. Service Worker test definitions updated from 18 to 20 assets with 2 additional cache cases; native Node/browser integration not run in connector environment. Actual document corpus is delivered separately and is not clinically validated. No live browser/phone QA, production changes or trained model.
+
+## RC.14 candidate — 2026-12-01
+32 isolated source/render-logic checks passed, including all 24 article detail outputs (4 sections, 8 points each), original IDs/body unchanged, save/read markers, CSP, cache and private knowledge navigation. JS syntax parsed. Source review targeted official pages for high-risk and selected other topics, not exhaustive claim-by-claim clinical validation. Private document module references are related-reading pointers, not clinical endorsements. Browser visual/device QA, standalone update and release remain pending.
