@@ -6,3 +6,6 @@ Base: RC.2 Sukhumvit.
 - No cloud sync, authentication or remote access. Test with demo data only.
 - Existing embedded Sukhumvit Set font has Preview & Print embedding flags; review web/app embedding license before hosting.
 - Development workflow: develop → pull request → main. No intentional production deployment without approval.
+
+## RC.4 — Readability, Calendar & Banner
+Larger typography and functional icons, swipeable Home banners, weekly agenda, expanded month calendar and optional ICS export. `src/rc4.css` and `src/rc4.js` document the RC.4 additions embedded in both HTML entry points; keep those inline copies and CSP hashes in sync when changing them. No automatic calendar synchronization or cloud connection.
