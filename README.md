@@ -11,3 +11,5 @@ Base: RC.2 Sukhumvit.
 Larger typography and functional icons, swipeable Home banners, weekly agenda, expanded month calendar and optional ICS export. `src/rc4.css` and `src/rc4.js` document the RC.4 additions embedded in both HTML entry points; keep those inline copies and CSP hashes in sync when changing them. No automatic calendar synchronization or cloud connection.
 
 RC.5: Thai calendar (lunar data 2569–2570 only), equal banners, weight chart on Home/Dashboard, disconnected Monitor UI. Important days are not an official holiday schedule. Camera, cry and motion detection are not connected.
+
+RC.6: Home → ปรับแต่ง to show/hide, reorder and choose widget size; layout stored per selected caregiver in the current browser, not synced or included in data backup. Banner, primary quick record and active sleep timer remain visible. Chrome tab favicon uses existing app icon.

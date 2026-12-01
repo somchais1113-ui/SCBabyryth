@@ -17,3 +17,8 @@
 - Equal banner slide height; desktop Quick Record aligned to banner; reduced-motion-aware transitions.
 - Home weight chart from existing measurements; dedicated Baby Monitor placeholder with disconnected states.
 - No schema, login, cloud, camera or detection integration changes.
+
+## RC.6
+- 16 configurable Home widgets, 11 enabled by default. Show/hide, reorder, choose full/half row on tablet/desktop, reset. Local per-caregiver settings; fixed banner, primary quick record and active sleep timer.
+- Reuse existing brand favicon and PWA icons. Desktop pointer hover/focus and reduced-motion-aware lift/press feedback.
+- No care schema change, cloud, camera or notification changes. Widget preferences are browser-local and not included in care backup.
