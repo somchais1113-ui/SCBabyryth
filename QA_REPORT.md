@@ -5,3 +5,6 @@ File navigation is blocked by test environment; used set_content with simulated 
 
 ## RC.4 QA (2026-12-01)
 96/96 Chromium harness layout checks: 6 widths (320, 390, 768, 1024, 1440, 1920 px) × 8 screens × 2 themes. No horizontal overflow, correct navigation visibility, no uncaught page errors. Interaction checks: banner next/previous, Home calendar navigation, today selection, event creation, ICS download, UTF-8 folding/escaping and storage simulation. JS syntax check passed. HTML harness uses simulated local/session storage; not a real device, installed PWA, external calendar import, cloud sync, or production security acceptance test.
+
+## RC.5 verification
+19 deterministic checks: lunar anchors, out-of-range, weekend colors, Father’s Day, SHA-256 known vector. Both scripts parsed with JavaScript Function constructor and original CSP hash verified before updating. Actual browser layout, PWA install, camera and real devices NOT tested in this round. Sources: https://myhora.com/calendar/thai-2569.aspx and https://myhora.com/calendar/thai-2570.aspx ; cross-check Buddhist observances with Thai PBS and published 2027 calendar dates. Important dates are not a comprehensive official holiday schedule.
