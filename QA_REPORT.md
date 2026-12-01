@@ -19,3 +19,17 @@ File navigation is blocked by test environment; used set_content with simulated 
 
 ## RC.8 verification
 20 mock-DOM logic checks passed in each of main and standalone (40 total). Both scripts parse; CSP hashes recalculated; binary Git blob SHAs verified against local optimized WebP assets. Actual browser visual QA and mobile/PWA install remain untested. No change to care data or backend.
+
+## RC.9 candidate — Service Worker regression (2026-12-01)
+Baseline: main 408805b. Run `node --test tests/sw.test.cjs` (Node 20+). Local Node 22 mock Service Worker harness: RC.8 10/16; candidate 16/16. Baseline failures include offline shell query URLs, unknown navigation interception, missing cached shell returning undefined, and expected cache revision assertion. Cache and network are simulated, not real browser or image decoding tests. JavaScript syntax check passed. Production hostname could not be resolved from the test container; Chromium local HTTP navigation returned ERR_BLOCKED_BY_ADMINISTRATOR. Actual desktop/mobile visual QA, offline installation, storage persistence and device acceptance remain open. The index and standalone HTML, embedded scripts/CSP, artwork, and stored care data schema are unchanged. No new cloud or paid services. Visible application version remains RC.8 until release acceptance.
+
+## RC.10 candidate — 2026-12-01
+Pure logic and software-rendering mock checks passed 21/21: date validation, stage mapping, actual 3D front/back/360° pixel buffer comparisons at 48px, source and CSP checks, cache revision. JavaScript parsed. No browser/device visual QA, pointer event integration, 152px rendering performance or real PWA tests performed. Standalone_Preview.html was not modified because connector did not return its content. Production unchanged pending review.
+
+RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9 cleanup; 16/16 existing Service Worker cases passed using an isolated JavaScript mock runner. Not a native browser or Node invocation.
+
+## RC.11 candidate
+12/12 isolated JavaScript checks: angle wrapping, nearest frames, tile dimensions, image validation, CSP, retained growth and banners. Script parses. Actual browser/device interaction and production release unverified. Source supports bundled asset at assets/baby/little-sprout-turntable.webp or local import; binary not committed in this change. No 3D mesh is loaded by the website: visual rotation uses still frames.
+
+## RC.12 candidate
+12/12 isolated source/logic checks: counter formatting and state synchronization, no active dot buttons, retained navigation/photo paths/Little Sprout, responsive hero source rules, CSP meta/header hash alignment, cache revision. JS parses. Not a real browser visual or device test. No production changes.

@@ -31,3 +31,22 @@
 
 ## RC.8
 - Replaced three vector banner scenes with the exact three approved generated photos, optimized WebP (1280 px wide; ~202 KB total). Existing family banner, titles, CTA, layout, controls and auto-scroll retained. Responsive crop and color overlay, dark mode, offline assets and embedded standalone preview updated.
+
+## RC.9 candidate — offline shell hardening
+- Fix cached app-shell navigation for root/index.html with query strings; leave unknown routes and cross-origin/non-GET requests to the browser.
+- Return an explicit network error if the shell is not cached; preserve the 18 existing precache entries and isolate cache version updates.
+- Add 16 reproducible Node mock Service Worker regression tests. No visual, data schema, manifest or inline HTML changes; device acceptance remains pending.
+
+## RC.10 candidate — Baby Companion UI
+- Banner carousel controls inside the image with translucent white background, no extra footer.
+- High-contrast calendar ribbons with actual special-day names; short labels on narrow displays, full details on selected day.
+- Two-column weight card and interactive decorative 3D ellipsoid character, 360° manual rotation, tap messages, optional due-date setting and birth-date priority. Not a clinical depiction or measurement; no care schema changes.
+- New PWA cache version; inline script CSP hashes updated. Standalone_Preview.html remains RC.8 (connector returned empty content for large file); website is the scope of this update.
+
+## RC.11 candidate — Little Sprout
+- Replace procedural canvas renderer in the active UI with the approved 11-view photo turntable, touch/pointer/keyboard rotation and tap messages. Local WebP atlas import with dimension validation and persistence; automatic load of bundled atlas when present. The binary atlas and GLB are delivered separately; no bundled image is claimed on the branch yet. No care-data change. Pregnancy date label retained; character does not represent actual fetal anatomy. RC.10 visual layout retained. Standalone remains old.
+
+## RC.12 candidate — Panoramic Hero
+- Scope home hero in its own responsive row: target 75:25 on desktop with minimum quick-record width; retain stacked mobile layout and other widget grid.
+- Replace four carousel dot controls with a compact slide counter (01 / 04) and retain previous/next, play/pause, swipe and keyboard navigation. White 10% overlay inside banner.
+- Keep all photos, wording, CTA, care data and Little Sprout functionality. Sync HTML meta CSP with Vercel CSP, bump offline cache and manifest version. Existing RC.11 missing bundled photo atlas remains pending; standalone unchanged.
