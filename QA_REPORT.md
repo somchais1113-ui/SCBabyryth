@@ -33,3 +33,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.12 candidate
 12/12 isolated source/logic checks: counter formatting and state synchronization, no active dot buttons, retained navigation/photo paths/Little Sprout, responsive hero source rules, CSP meta/header hash alignment, cache revision. JS parses. Not a real browser visual or device test. No production changes.
+
+## RC.13 candidate
+18/18 isolated source/schema/search checks on a synthetic fixture passed; existing JS parses. Service Worker test definitions updated from 18 to 20 assets with 2 additional cache cases; native Node/browser integration not run in connector environment. Actual document corpus is delivered separately and is not clinically validated. No live browser/phone QA, production changes or trained model.

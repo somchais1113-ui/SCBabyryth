@@ -50,3 +50,6 @@
 - Scope home hero in its own responsive row: target 75:25 on desktop with minimum quick-record width; retain stacked mobile layout and other widget grid.
 - Replace four carousel dot controls with a compact slide counter (01 / 04) and retain previous/next, play/pause, swipe and keyboard navigation. White 10% overlay inside banner.
 - Keep all photos, wording, CTA, care data and Little Sprout functionality. Sync HTML meta CSP with Vercel CSP, bump offline cache and manifest version. Existing RC.11 missing bundled photo atlas remains pending; standalone unchanged.
+
+## RC.13 candidate — Knowledge Engine V1.0
+- Add private local JSON corpus import, module and result-type filters, Thai text retrieval, original FAQ/page evidence and local corpus removal. Separate from care data; no AI inference or network requests. Public repo contains no uploaded corpus content. New navigation link in Knowledge Library; RC.12 visuals retained. PWA caches the viewer code, not the private corpus.

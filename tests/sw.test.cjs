@@ -24,6 +24,8 @@ const cases=[
  ['calendar image','./assets/visuals/banner-calendar.webp','no-cors','GET','cache'],
  ['health image','./assets/visuals/banner-health.webp','no-cors','GET','cache'],
  ['book image','./assets/visuals/banner-book.webp','no-cors','GET','cache'],
+ ['knowledge engine page','./knowledge-engine.html','navigate','GET','cache'],
+ ['knowledge engine script','./src/knowledge-engine.js','no-cors','GET','cache'],
  ['unknown navigation not intercepted','./missing','navigate','GET',null],
  ['unknown resource not intercepted','./missing.js','no-cors','GET',null],
  ['cross-origin not intercepted','https://other.test/','navigate','GET',null],
@@ -34,4 +36,4 @@ for(const [name,url,mode,method,kind] of cases)test(name,async()=>{const h=harne
 test('online navigation remains network-first',async()=>{const h=harness({online:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'network')});
 test('subdirectory scope supports query navigation',async()=>{const h=harness({scope:'https://example.test/baby/'});await h.init();assert.equal((await h.request('./index.html?q=1')).kind,'cache')});
 test('missing cached shell returns network error, never undefined',async()=>{const h=harness({empty:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'error');assert.equal((await h.request('./')).kind,'error')});
-test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,18);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc12/)});
+test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,20);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc13/)});
