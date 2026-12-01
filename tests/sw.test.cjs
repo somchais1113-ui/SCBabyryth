@@ -6,7 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const source=fs.readFileSync(process.env.SW_FILE||path.join(__dirname,'..','sw.js'),'utf8');
 function harness({online=false,scope='https://example.test/',empty=false}={}){
-  const events={},keys=['baby-care-v10rc8-photo-1','unrelated-cache'],deleted=[];
+  const events={},keys=['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1','unrelated-cache'],deleted=[];
   const entries=new Map(),origin=new URL(scope).origin;
   const absolute=x=>new URL(typeof x==='string'?x:x.url,scope).href;
   const cache={addAll:async files=>{for(const f of files)entries.set(absolute(f),{ok:true,kind:'cache',url:absolute(f)})},match:async req=>entries.get(absolute(req))};
@@ -34,4 +34,4 @@ for(const [name,url,mode,method,kind] of cases)test(name,async()=>{const h=harne
 test('online navigation remains network-first',async()=>{const h=harness({online:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'network')});
 test('subdirectory scope supports query navigation',async()=>{const h=harness({scope:'https://example.test/baby/'});await h.init();assert.equal((await h.request('./index.html?q=1')).kind,'cache')});
 test('missing cached shell returns network error, never undefined',async()=>{const h=harness({empty:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'error');assert.equal((await h.request('./')).kind,'error')});
-test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,18);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1']);assert.match(h.cacheName,/rc9/)});
+test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,18);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc10/)});

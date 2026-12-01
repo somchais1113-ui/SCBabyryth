@@ -25,3 +25,5 @@ Baseline: main 408805b. Run `node --test tests/sw.test.cjs` (Node 20+). Local No
 
 ## RC.10 candidate — 2026-12-01
 Pure logic and software-rendering mock checks passed 21/21: date validation, stage mapping, actual 3D front/back/360° pixel buffer comparisons at 48px, source and CSP checks, cache revision. JavaScript parsed. No browser/device visual QA, pointer event integration, 152px rendering performance or real PWA tests performed. Standalone_Preview.html was not modified because connector did not return its content. Production unchanged pending review.
+
+RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9 cleanup; 16/16 existing Service Worker cases passed using an isolated JavaScript mock runner. Not a native browser or Node invocation.
