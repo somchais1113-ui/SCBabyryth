@@ -13,3 +13,6 @@ File navigation is blocked by test environment; used set_content with simulated 
 
 ## RC.6 verification
 29 mock-DOM logic checks passed: catalog/defaults, customization, normalization, local A/B isolation, empty layout, active sleep, growth and nine pages, dark mode. Both scripts parsed and prior CSP hash validated; new hashes computed. Not a real browser/visual, installed PWA or device test. Chrome tab favicon visibility and hover rendering require browser QA. Widget settings separate from care backup.
+
+## RC.7 verification
+27 mock-DOM logic checks passed: scenes, calendar labels, lunar and holiday, trend icon, navigation, autoplay eligibility and pause conditions, nine screens, widget catalog. Both scripts parsed and prior CSP hashes verified; new hashes computed. Actual browser layout, scrolling, SVG appearance, PWA and devices not tested. Three illustrations are not photographs.
