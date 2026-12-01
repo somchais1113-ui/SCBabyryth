@@ -11,3 +11,9 @@
 - Weekly Home agenda and larger monthly calendar with event counts, selected day and today markers.
 - Export pending events for selected day as .ics, one or all, with optional event names and selected duration; no automatic sync. Default generic event title protects privacy.
 - Updated both HTML variants, CSP header hashes, PWA manifest and cache version. Existing care data schema unchanged.
+
+## RC.5
+- Thai lunar calendar 2026–2027; weekend colors, important days and selected-date details. Not a complete official holiday schedule.
+- Equal banner slide height; desktop Quick Record aligned to banner; reduced-motion-aware transitions.
+- Home weight chart from existing measurements; dedicated Baby Monitor placeholder with disconnected states.
+- No schema, login, cloud, camera or detection integration changes.
