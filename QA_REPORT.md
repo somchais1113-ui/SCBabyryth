@@ -1,4 +1,4 @@
-# RC.2 — Sukhumvit Set typography QA
-61/61 checks passed in Chromium HTML harness: eight pages and settings form across 320/390/430 px, light/dark (54 checks), console/CSP (3 checks), JS equality and CSP hash (4 checks). Main UI weights 400/500/600/700 and Playwrite VN loaded. Thin/Light are registered, not used in tested views. No document horizontal overflow. No JS changes relative to RC.1.
-
-Limitations: simulated local/session storage; no physical device, real persistence, full functional regression or PWA update verification. Uploaded Sukhumvit Set fonts report fsType=4, Preview & Print embedding. Web/app use and redistribution permission unverified; private preview only, not approved for deployment.
+# RC.3 responsive QA
+119/119 Chromium HTML harness checks passed (112 screen/layout checks: 7 viewports × 8 screens × 2 themes; 7 navigation/settings/quick action checks).
+Viewports: 320, 390, 430, 768, 1024, 1440, 1920 px. Checked render, image load, horizontal overflow, correct nav visibility; no uncaught JS errors in tested cases. Settings and quick record dialog opened and closed in each viewport.
+File navigation is blocked by test environment; used set_content with simulated local/session storage. Screens reached via programmatic click; primary visible nav/settings/quick controls tested separately. No real device, persistent storage, PWA, full functional regression, cloud or security acceptance performed. Updated CSP SHA-256 hashes for both HTML versions and Vercel config; cache version updated. No change to original data schema or core care logic.

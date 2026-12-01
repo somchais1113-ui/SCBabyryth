@@ -1,6 +1,6 @@
-# RC.2
-- Replaced Kanit with Sukhumvit Set (250/300/400/500/600/700), using Text for regular.
-- Retained Playwrite VN for signature and splash.
-- Preserved JS, CSP, images, layouts, and data keys.
-- Updated service-worker cache identifier.
-- Private preview only pending font licensing confirmation.
+# RC.3
+- Mobile layout preserved; tablet uses expanded content and bottom navigation.
+- Desktop sidebar with all eight existing destinations, quick record, settings, backup.
+- Desktop home and dashboard multi-column layout; knowledge, health and family grids adapt.
+- Updated CSP hashes, title and service worker cache version.
+- No cloud sync or camera changes.
