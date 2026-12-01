@@ -13,3 +13,5 @@ Larger typography and functional icons, swipeable Home banners, weekly agenda, e
 RC.5: Thai calendar (lunar data 2569–2570 only), equal banners, weight chart on Home/Dashboard, disconnected Monitor UI. Important days are not an official holiday schedule. Camera, cry and motion detection are not connected.
 
 RC.6: Home → ปรับแต่ง to show/hide, reorder and choose widget size; layout stored per selected caregiver in the current browser, not synced or included in data backup. Banner, primary quick record and active sleep timer remain visible. Chrome tab favicon uses existing app icon.
+
+RC.7: aligned Thai calendar labels, line graph icon, spaced mobile shortcuts, themed vector banner scenes and optional autoplay. Original family photo preserved; no schema changes.
