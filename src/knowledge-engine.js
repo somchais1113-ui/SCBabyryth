@@ -51,7 +51,7 @@ const KE=(()=>{
  return {MAX_BYTES,KEY,validate,makeIndex,search}
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=KE;
-if(typeof document!=='undefined'){
+if(typeof document!=='undefined'){(async()=>{const account=await bcGateway.open();if(!account)return;const scopedKey='bc20:'+account.familyId+':'+account.id+':'+KE.KEY;
  const $=id=>document.getElementById(id),file=$('kb-import'),query=$('kb-query'),mod=$('kb-module'),mode=$('kb-mode'),result=$('kb-results'),status=$('kb-status');
  let data=null,index=[];
  function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
@@ -65,7 +65,8 @@ if(typeof document!=='undefined'){
   }
  }
  $('kb-form').addEventListener('submit',e=>{e.preventDefault();renderResults()});mod.addEventListener('change',()=>{if(query.value)renderResults()});mode.addEventListener('change',()=>{if(query.value)renderResults()});
- file.addEventListener('change',async()=>{try{const f=file.files[0];if(!f)return;if(f.size>KE.MAX_BYTES)throw Error('ไฟล์เกิน 4 MB');const d=KE.validate(JSON.parse(await f.text()));install(d);try{localStorage.setItem(KE.KEY,JSON.stringify(d));update('นำเข้าแล้ว · บันทึกคลังไว้เฉพาะเบราว์เซอร์นี้')}catch{update('นำเข้าแล้ว · ใช้งานได้ในหน้านี้ แต่ยังบันทึกในเบราว์เซอร์ไม่ได้')}}catch(e){update('นำเข้าไม่สำเร็จ: '+e.message+' · คลังเดิมไม่ถูกแทนที่')}finally{file.value=''}});
- $('kb-clear').addEventListener('click',()=>{if(!window.confirm('ล้างเฉพาะคลังความรู้ที่นำเข้าในเบราว์เซอร์นี้? ข้อมูลบันทึกการดูแลลูกจะไม่ถูกลบ'))return;try{localStorage.removeItem(KE.KEY);reset();update('ล้างคลังความรู้บนเบราว์เซอร์นี้แล้ว')}catch{update('ล้างข้อมูลที่เก็บไว้ไม่ได้ กรุณาตรวจการตั้งค่าเบราว์เซอร์')}});
- reset();try{const saved=localStorage.getItem(KE.KEY);if(saved){install(KE.validate(JSON.parse(saved)));update('เปิดคลังที่บันทึกไว้บนเบราว์เซอร์นี้')}}catch{update('ไม่สามารถเปิดคลังที่บันทึกไว้ กรุณานำเข้าใหม่')}
+ file.addEventListener('change',async()=>{try{const f=file.files[0];if(!f)return;if(f.size>KE.MAX_BYTES)throw Error('ไฟล์เกิน 4 MB');const d=KE.validate(JSON.parse(await f.text()));install(d);try{localStorage.setItem(scopedKey,JSON.stringify(d));update('นำเข้าแล้ว · บันทึกคลังไว้เฉพาะเบราว์เซอร์นี้')}catch{update('นำเข้าแล้ว · ใช้งานได้ในหน้านี้ แต่ยังบันทึกในเบราว์เซอร์ไม่ได้')}}catch(e){update('นำเข้าไม่สำเร็จ: '+e.message+' · คลังเดิมไม่ถูกแทนที่')}finally{file.value=''}});
+ $('kb-clear').addEventListener('click',()=>{if(!window.confirm('ล้างเฉพาะคลังความรู้ที่นำเข้าในเบราว์เซอร์นี้? ข้อมูลบันทึกการดูแลลูกจะไม่ถูกลบ'))return;try{localStorage.removeItem(scopedKey);reset();update('ล้างคลังความรู้บนเบราว์เซอร์นี้แล้ว')}catch{update('ล้างข้อมูลที่เก็บไว้ไม่ได้ กรุณาตรวจการตั้งค่าเบราว์เซอร์')}});
+ reset();try{const saved=localStorage.getItem(scopedKey);if(saved){install(KE.validate(JSON.parse(saved)));update('เปิดคลังที่บันทึกไว้บนเบราว์เซอร์นี้')}}catch{update('ไม่สามารถเปิดคลังที่บันทึกไว้ กรุณานำเข้าใหม่')}
+bcGateway.ready();})().catch(()=>{document.getElementById('rc20-gate-message').textContent='เปิดคลังไม่สำเร็จ กรุณาโหลดใหม่'});
 }

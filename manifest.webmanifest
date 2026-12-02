@@ -1,8 +1,8 @@
 {
-  "name": "BABY CARE V1.0 RC.19 — Cloud Account",
+  "name": "BABY CARE V1.0 RC.20 — Private Family Workspace",
   "short_name": "Baby Care",
   "lang": "th",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

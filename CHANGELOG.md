@@ -85,3 +85,6 @@
 
 ## RC.19 Remember Device
 - Optional unchecked Remember Login for up to seven days per origin/browser. Vercel same-origin session function stores rotating refresh token in a Secure HttpOnly SameSite=Strict cookie; access token in memory, never saves passwords. Cross-tab Web Locks/BroadcastChannel, automatic refresh and Realtime reconnect, local sign-out, restore on reopen. No additional paid Supabase features. Browsers without locking/channel support use nonremember login. Existing Cloud pilot and local app retained.
+
+## RC.20 — Unified Authentication Gateway
+- Main dashboard and private knowledge library require verified family membership before initialization. Login auto-returns to dashboard; optional seven-day remember device retained, unchecked uses browser-session cookie with 12h app deadline. Local records/preferences scoped by account and family; explicit owner legacy backup, no auto import. Actual role, Cloud Pilot reachability and logout. Private documents no longer cached. Main health records local and unencrypted; no whole-app sync.

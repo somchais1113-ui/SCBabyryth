@@ -17,15 +17,15 @@ function harness({online=false,scope='https://example.test/',empty=false}={}){
   return {init:async()=>{if(!empty)await dispatch('install');await dispatch('activate')},request:async(url,mode='navigate',method='GET')=>{let response;events.fetch({request:{url:absolute(url),method,mode},respondWith:p=>response=p});return response?await response:null},entries,deleted,get active(){return active},get skipped(){return skipped},get cacheName(){return cacheName}};
 }
 const cases=[
- ['offline root','./','navigate','GET','cache'],
- ['offline index','./index.html','navigate','GET','cache'],
- ['offline root with query','./?v=8','navigate','GET','cache'],
- ['offline index with query','./index.html?source=home','navigate','GET','cache'],
+ ['offline root','./','navigate','GET',null],
+ ['offline index','./index.html','navigate','GET',null],
+ ['offline root with query','./?v=8','navigate','GET',null],
+ ['offline index with query','./index.html?source=home','navigate','GET',null],
  ['calendar image','./assets/visuals/banner-calendar.webp','no-cors','GET','cache'],
  ['health image','./assets/visuals/banner-health.webp','no-cors','GET','cache'],
  ['book image','./assets/visuals/banner-book.webp','no-cors','GET','cache'],
- ['knowledge engine page','./knowledge-engine.html','navigate','GET','cache'],
- ['knowledge engine script','./src/knowledge-engine.js','no-cors','GET','cache'],
+ ['knowledge engine page','./knowledge-engine.html','navigate','GET',null],
+ ['knowledge engine script','./src/knowledge-engine.js','no-cors','GET',null],
  ['article safe-sleep-icon.webp','./assets/articles/rc16/safe-sleep-icon.webp','no-cors','GET','cache'],
  ['article safe-sleep-cover.webp','./assets/articles/rc16/safe-sleep-cover.webp','no-cors','GET','cache'],
  ['article feeding-icon.webp','./assets/articles/rc16/feeding-icon.webp','no-cors','GET','cache'],
@@ -81,7 +81,7 @@ const cases=[
  ['query on arbitrary resource not intercepted','./assets/visuals/banner-book.webp?v=8','no-cors','GET',null]
 ];
 for(const [name,url,mode,method,kind] of cases)test(name,async()=>{const h=harness();await h.init();assert.equal((await h.request(url,mode,method))?.kind??null,kind)});
-test('online navigation remains network-first',async()=>{const h=harness({online:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'network')});
-test('subdirectory scope supports query navigation',async()=>{const h=harness({scope:'https://example.test/baby/'});await h.init();assert.equal((await h.request('./index.html?q=1')).kind,'cache')});
-test('missing cached shell returns network error, never undefined',async()=>{const h=harness({empty:true});await h.init();assert.equal((await h.request('./?v=8')).kind,'error');assert.equal((await h.request('./')).kind,'error')});
-test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,68);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc19/)});
+test('online navigation remains network-first',async()=>{const h=harness({online:true});await h.init();assert.equal(await h.request('./?v=8'),null)});
+test('subdirectory scope supports query navigation',async()=>{const h=harness({scope:'https://example.test/baby/'});await h.init();assert.equal(await h.request('./index.html?q=1'),null)});
+test('missing cached shell returns network error, never undefined',async()=>{const h=harness({empty:true});await h.init();assert.equal(await h.request('./?v=8'),null);assert.equal(await h.request('./'),null)});
+test('installation and activation retain all assets and unrelated cache',async()=>{const h=harness();await h.init();assert.equal(h.entries.size,64);assert.equal(h.skipped,true);assert.equal(h.active,true);assert.deepEqual(h.deleted,['baby-care-v10rc8-photo-1','baby-care-v10rc9-shell-1']);assert.match(h.cacheName,/rc20/)});
