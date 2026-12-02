@@ -1,6 +1,6 @@
 {
-  "name": "BABY CARE V1.0 RC.21 — Pregnancy Cloud",
-  "short_name": "Baby Care",
+  "name": "เจ้าตัวเล็ก · Family Space",
+  "short_name": "เจ้าตัวเล็ก",
   "lang": "th",
   "start_url": "./",
   "scope": "./",
@@ -11,12 +11,20 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/brand/little-embrace.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
