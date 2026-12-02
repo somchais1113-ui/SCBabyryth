@@ -48,3 +48,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.17 candidate
 48 isolated render checks: all 24 icon HTML outputs unchanged and all 24 cover paths mapped to new asset, with 720×480 dimensions and no image caption. All 24 new WebP blob SHA values verified at transfer; local crop contact sheet inspected. JS and service worker syntax parsed. Browser/device visual QA and production release pending. No article medical facts changed.
+
+## RC.18 candidate
+14 isolated date, migration, preservation and backup checks passed; main script, service worker and test syntax parsed. Native browser/device QA, live storage, birth transition and appointment UI tests pending. No actual pregnancy date assumed or prefilled as 20 weeks. No clinical review or production merge.
