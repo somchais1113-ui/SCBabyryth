@@ -88,3 +88,6 @@
 
 ## RC.20 — Unified Authentication Gateway
 - Main dashboard and private knowledge library require verified family membership before initialization. Login auto-returns to dashboard; optional seven-day remember device retained, unchecked uses browser-session cookie with 12h app deadline. Local records/preferences scoped by account and family; explicit owner legacy backup, no auto import. Actual role, Cloud Pilot reachability and logout. Private documents no longer cached. Main health records local and unencrypted; no whole-app sync.
+
+## RC.21 — Pregnancy Cloud Integration
+- Shared due-date profile, maternal journal and antenatal appointment cards integrated into main Dashboard using existing visual system. Explicit Local view, preserved prior pilot records, server-validated create/edit/soft delete with version checks, stable create ID and 30-second refresh. No automatic local migration or assumed due date. Main calendar, weekly plan, child care, media and offline sync remain local/pending.

@@ -66,3 +66,6 @@ Live migration 20261202021611 applied. One private family and two unclaimed rese
 
 ## RC.20 gateway
 23 isolated structure/helper checks and JS syntax passed. SW test expectations updated; actual browser/Node CI not run. Supabase browser login, redirect, cookie renewal, logout, cross-tab and mobile QA pending. Old offline service worker may require online update. No auto migration or full sync. No paid settings changed.
+
+## RC.21
+Live migration 20261202033000 applied. Rolled-back SQL fixture passed owner/caregiver profile create/edit/read, stale-version rejection, idempotent create, invalid weight, appointment create/edit/soft-delete and outsider read/write denial. Advisor: prior private pending_members no-policy INFO, leaked password protection disabled WARN. 18 isolated source checks and JS syntax passed. Browser login and actual two-device E2E still pending. Existing 2 pilot records preserved separately; no real due date set or data imported.
