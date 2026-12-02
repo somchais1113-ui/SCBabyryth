@@ -6,6 +6,13 @@ if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),form=$('login'),email=$('email'),pass=$('password'),submit=$('submit'),panel=$('account'),status=$('status'),list=$('families');
 let token='',expiry=0,timer=0,epoch=0,busy=false;
 
+const togglePassword=$('toggle-password'),submitLabel=$('submit-label');
+function passwordVisibility(show){pass.type=show?'text':'password';togglePassword.setAttribute('aria-pressed',String(show));togglePassword.setAttribute('aria-label',show?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน')}
+togglePassword.addEventListener('click',()=>passwordVisibility(pass.type==='password'));
+function loginBusy(value){submit.disabled=value;submit.setAttribute('aria-busy',String(value));submitLabel.textContent=value?'กำลังเข้าสู่ระบบ…':'เข้าสู่ระบบ'}
+function accountView(active){document.body.classList.toggle('signed-in',active);$('welcome-label').textContent=active?'YOUR FAMILY SPACE':'WELCOME TO YOUR FAMILY SPACE';$('welcome-title').textContent=active?'พื้นที่ของครอบครัวเรา':'ยินดีต้อนรับกลับมา';$('welcome-sub').textContent=active?'บัญชีครอบครัวและบันทึกที่ใช้ร่วมกัน':'เข้าสู่ระบบเพื่อเริ่มต้นดูแลเจ้าตัวเล็กไปด้วยกัน'}
+
+
 const pilot=$('mama-pilot'),logForm=$('mama-log'),logList=$('mama-list'),syncStatus=$('sync-status'),saveLog=$('save-log');
 let family='',socket=null,poll=0,heartbeat=0,loadSerial=0,pending=null,saving=false,joined=false,refNo=0;
 function bangkokDay(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
@@ -19,12 +26,12 @@ function startPilot(f){stopPilot();family=f;pilot.hidden=false;$('log-date').val
 logForm.addEventListener('submit',async ev=>{ev.preventDefault();if(!family||!token||saving)return;if(!pending){const weight=$('log-weight').value,note=$('log-note').value.trim(),mood=$('log-mood').value;if(!weight&&!mood&&!note){syncMessage('กรุณาเพิ่มบันทึกทดลอง');return}pending={fid:family,mid:crypto.randomUUID(),day:$('log-date').value,weight:weight===''?null:Number(weight),mood,note}}const e=epoch,f=family;saving=true;setLogFields(true);saveLog.disabled=true;try{await request('/rest/v1/rpc/bc_add_mama_log',token,pending);if(e!==epoch||f!==family)return;pending=null;logForm.reset();$('log-date').value=bangkokDay();setLogFields(false);saveLog.textContent='บันทึกทดลอง';await loadLogs()}catch(err){if(e!==epoch||f!==family)return;if(err.status===401){expire();return}if([400,403,409].includes(err.status)){pending=null;setLogFields(false);saveLog.textContent='บันทึกทดลอง';syncMessage('บันทึกไม่สำเร็จ · ตรวจข้อมูลและสิทธิ์สมาชิก')}else{saveLog.textContent='ลองส่งรายการเดิมอีกครั้ง';syncMessage('ยังยืนยันผลบันทึกไม่ได้ · ลองส่งรายการเดิม ไม่สร้างรายการซ้ำ')}}finally{if(e===epoch&&f===family){saving=false;saveLog.disabled=false}}});
 $('refresh-logs').addEventListener('click',()=>{loadLogs();connectRealtime()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&family&&token&&Date.now()<expiry){loadLogs();connectRealtime()}});
 
-function message(s){status.textContent=s}
-function clear(){epoch++;stopPilot();token='';expiry=0;clearTimeout(timer);busy=false;form.reset();form.hidden=false;panel.hidden=true;list.replaceChildren();$('identity').textContent='';submit.disabled=false}
+function message(s){status.textContent=s;status.dataset.kind=/ไม่สำเร็จ|ไม่ได้|หมดอายุ|บ่อยเกิน/.test(s)?'error':'info'}
+function clear(){epoch++;stopPilot();token='';expiry=0;clearTimeout(timer);busy=false;form.reset();form.hidden=false;panel.hidden=true;list.replaceChildren();$('identity').textContent='';passwordVisibility(false);loginBusy(false);accountView(false)}
 function expire(){clear();message('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่')}
 function text(tag,content){const n=document.createElement(tag);n.textContent=content;return n}
 async function logout(){const old=token;clear();message('ออกจากหน้าบัญชีแล้ว');const current=epoch;if(old)try{await request('/auth/v1/logout?scope=local',old,{})}catch(e){if(current===epoch)message('ล้างเซสชันในหน้านี้แล้ว แต่ยังยืนยันการออกจากระบบฝั่งเซิร์ฟเวอร์ไม่ได้')}}
-form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;submit.disabled=true;const current=++epoch;const credentials={email:email.value.trim(),password:pass.value};pass.value='';message('กำลังตรวจสอบบัญชี…');
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;loginBusy(true);const current=++epoch;const credentials={email:email.value.trim(),password:pass.value};pass.value='';passwordVisibility(false);message('กำลังตรวจสอบบัญชี…');
 try{const data=await request('/auth/v1/token?grant_type=password',null,credentials);if(current!==epoch)return;if(!data?.access_token||!data?.user?.id||!Number.isFinite(data.expires_in)||data.expires_in<=0)throw Error('invalid session');
 token=data.access_token;expiry=Date.now()+data.expires_in*1000;timer=setTimeout(expire,Math.min(data.expires_in*1000,2147483647));
 await request('/rest/v1/rpc/bc_claim_membership',token,{});if(current!==epoch)return;
@@ -32,9 +39,9 @@ const [user,families,members]=await Promise.all([request('/auth/v1/user',token),
 if(current!==epoch)return;if(!user||user.id!==data.user.id||!Array.isArray(families)||!Array.isArray(members))throw Error('invalid account');if(Date.now()>=expiry){expire();return}
 $('identity').textContent=user.email||'บัญชีที่ยืนยันแล้ว';list.replaceChildren();for(const f of families){const m=members.find(x=>x.family_id===f.id);if(!m)continue;const c=document.createElement('article');c.append(text('strong',f.label),text('p',(m.role==='owner'?'เจ้าของครอบครัว':'ผู้ดูแล')+' · '+m.display_name));list.append(c)}
 if(!list.children.length)list.append(text('p','เข้าสู่ระบบแล้ว แต่ยังไม่ได้รับสิทธิ์สมาชิกครอบครัว กรุณาติดต่อผู้ดูแลระบบ'));
-form.hidden=true;panel.hidden=false;message('ตรวจสอบบัญชีและสิทธิ์จาก Supabase แล้ว');const eligible=families.filter(f=>members.some(m=>m.family_id===f.id));if(eligible.length===1)startPilot(eligible[0].id);else if(eligible.length>1)message('มีหลายครอบครัว · ยังไม่เปิดทดลอง Sync เพื่อป้องกันเลือกผิด');
+form.hidden=true;panel.hidden=false;accountView(true);message('ตรวจสอบบัญชีและสิทธิ์จาก Supabase แล้ว');const eligible=families.filter(f=>members.some(m=>m.family_id===f.id));if(eligible.length===1)startPilot(eligible[0].id);else if(eligible.length>1)message('มีหลายครอบครัว · ยังไม่เปิดทดลอง Sync เพื่อป้องกันเลือกผิด');
 }catch(e){if(current!==epoch)return;clear();message(e.status===429?'มีการลองเข้าสู่ระบบบ่อยเกินไป กรุณาลองใหม่ภายหลัง':e.status===400||e.status===401||e.status===403?'เข้าสู่ระบบหรือยืนยันสิทธิ์ไม่สำเร็จ ตรวจสอบบัญชีและรหัสผ่าน':'เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตและลองใหม่')}
-finally{credentials.password='';if(current===epoch){busy=false;submit.disabled=false}}
+finally{credentials.password='';if(current===epoch){busy=false;loginBusy(false)}}
 });
 $('logout').addEventListener('click',logout);window.addEventListener('pagehide',clear);window.addEventListener('pageshow',e=>{if(e.persisted)clear()});document.addEventListener('visibilitychange',()=>{if(token&&Date.now()>=expiry)expire()});
 }

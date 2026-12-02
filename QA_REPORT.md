@@ -57,3 +57,6 @@ Live SQL: 4 tables RLS enabled; anonymous reads and authenticated writes denied.
 
 ## RC.19 C/D pilot
 Live migration 20261202021611 applied. One private family and two unclaimed reservations verified; no real Auth accounts or health records created. First role test combined claim/read and failed; separate claim/read statements passed in rolled-back SQL fixture (verified users, caregiver read, unverified denial, invalid weight, idempotent retry). Realtime publication verified. Security advisor INFO for intentionally inaccessible pending_members table with RLS and no policies; no client grants. 12 isolated source checks and JS syntax passed. Realtime transport, actual login and browser/device E2E not verified. Pilot is append-only, do not enter real health data.
+
+## RC.19 Cloud UI refresh
+15 isolated source/structure checks passed; cloud JS syntax parsed. Existing IDs, network routines, maternal sync pilot, CSP (font data allowance only), and session clearing retained. Responsive CSS and motion preferences present; actual browser screenshots and signed-in device QA pending. No database changes or production merge.
