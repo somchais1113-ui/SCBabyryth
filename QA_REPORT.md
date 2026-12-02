@@ -60,3 +60,6 @@ Live migration 20261202021611 applied. One private family and two unclaimed rese
 
 ## RC.19 Cloud UI refresh
 15 isolated source/structure checks passed; cloud JS syntax parsed. Existing IDs, network routines, maternal sync pilot, CSP (font data allowance only), and session clearing retained. Responsive CSS and motion preferences present; actual browser screenshots and signed-in device QA pending. No database changes or production merge.
+
+## RC.19 Remember Device
+17 isolated syntax/helper/HTTP guard/DOM checks passed. Actual deployed function, cookie persistence, Supabase token rotation, mobile and two-device testing pending. Seven-day cookie is a client convenience limit, not Supabase server-enforced session lifetime. Vercel usage subject to existing plan limits. No production merge.

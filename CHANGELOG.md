@@ -82,3 +82,6 @@
 
 ## RC.19 Cloud UI refresh — Family Welcome
 - Redesign cloud login using existing family photography, original BABY CARE type and earth-tone palette. Desktop split hero and login; signed-in view uses a wide account workspace and side-by-side pilot form/history on large screens. Mobile responsive layout, reduced-motion support, password visibility, loading state and focus feedback. Auth, RLS, realtime and existing Local application unchanged.
+
+## RC.19 Remember Device
+- Optional unchecked Remember Login for up to seven days per origin/browser. Vercel same-origin session function stores rotating refresh token in a Secure HttpOnly SameSite=Strict cookie; access token in memory, never saves passwords. Cross-tab Web Locks/BroadcastChannel, automatic refresh and Realtime reconnect, local sign-out, restore on reopen. No additional paid Supabase features. Browsers without locking/channel support use nonremember login. Existing Cloud pilot and local app retained.
