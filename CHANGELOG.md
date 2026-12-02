@@ -73,3 +73,6 @@
 
 ## RC.18 candidate — Pregnancy Journey
 - Avatar-only header; profile editor retains Thai and English names. Explicit Pregnancy / Baby Care selection via child profile or Family Space. Date-based week/day calculation, pregnancy-first home, weekly planning checklist, separate maternal weight/mood/note log with history and editing, existing family appointments, explicit birth transition. Pregnancy settings and logs included in validated local backups. Week 20 educational summary with NHS sources; other weeks show general appointment guidance. No stage-specific 3D model or clinical assessments. Existing Baby Care and RC.17 knowledge visuals retained.
+
+## RC.19 Phase B — Cloud Account
+- Live Supabase foundation applied; separate email/password sign-in screen with RLS-scoped family membership view, in-memory session, local sign-out and no private data cache. Existing RC.18 local workflow preserved. Actual caregiver accounts, write APIs, cloud sync and browser QA pending.
