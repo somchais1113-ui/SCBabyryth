@@ -51,3 +51,6 @@ RC.10 cache regression: updated cache-version assertions and simulated RC.8/RC.9
 
 ## RC.18 candidate
 14 isolated date, migration, preservation and backup checks passed; main script, service worker and test syntax parsed. Native browser/device QA, live storage, birth transition and appointment UI tests pending. No actual pregnancy date assumed or prefilled as 20 weeks. No clinical review or production merge.
+
+## RC.19 Phase B
+Live SQL: 4 tables RLS enabled; anonymous reads and authenticated writes denied. Private bucket verified. Synthetic owner/caregiver/outsider role checks executed within rolled-back transaction; table counts 0 afterwards. Security advisor returned no lints. 15 isolated client source/option checks passed. Main/auth/service-worker syntax parsed. No actual login accounts or browser/device end-to-end test. No data imported.
