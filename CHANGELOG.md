@@ -76,3 +76,6 @@
 
 ## RC.19 Phase B — Cloud Account
 - Live Supabase foundation applied; separate email/password sign-in screen with RLS-scoped family membership view, in-memory session, local sign-out and no private data cache. Existing RC.18 local workflow preserved. Actual caregiver accounts, write APIs, cloud sync and browser QA pending.
+
+## RC.19 Phase C/D pilot
+- Private verified-email membership reservation and claim; restricted append-only maternal log RPC with retry-safe mutation id; Realtime publication and authenticated account-page pilot with 30-second refresh fallback. No real emails or passwords in source. Existing local app unchanged. Pending Auth user provisioning, actual browser/two-device testing, edit/delete, offline queue, full integration and production release.
