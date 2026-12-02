@@ -63,3 +63,6 @@ Live migration 20261202021611 applied. One private family and two unclaimed rese
 
 ## RC.19 Remember Device
 17 isolated syntax/helper/HTTP guard/DOM checks passed. Actual deployed function, cookie persistence, Supabase token rotation, mobile and two-device testing pending. Seven-day cookie is a client convenience limit, not Supabase server-enforced session lifetime. Vercel usage subject to existing plan limits. No production merge.
+
+## RC.20 gateway
+23 isolated structure/helper checks and JS syntax passed. SW test expectations updated; actual browser/Node CI not run. Supabase browser login, redirect, cookie renewal, logout, cross-tab and mobile QA pending. Old offline service worker may require online update. No auto migration or full sync. No paid settings changed.
