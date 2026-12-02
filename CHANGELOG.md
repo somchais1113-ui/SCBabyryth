@@ -79,3 +79,6 @@
 
 ## RC.19 Phase C/D pilot
 - Private verified-email membership reservation and claim; restricted append-only maternal log RPC with retry-safe mutation id; Realtime publication and authenticated account-page pilot with 30-second refresh fallback. No real emails or passwords in source. Existing local app unchanged. Pending Auth user provisioning, actual browser/two-device testing, edit/delete, offline queue, full integration and production release.
+
+## RC.19 Cloud UI refresh — Family Welcome
+- Redesign cloud login using existing family photography, original BABY CARE type and earth-tone palette. Desktop split hero and login; signed-in view uses a wide account workspace and side-by-side pilot form/history on large screens. Mobile responsive layout, reduced-motion support, password visibility, loading state and focus feedback. Auth, RLS, realtime and existing Local application unchanged.
