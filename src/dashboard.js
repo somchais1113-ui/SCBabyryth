@@ -496,13 +496,13 @@ window.addEventListener('bc:verified',()=>{if(p21Loading)p22Queued=true;else voi
 function p22CloudCount(day){return (p21Data?.events||[]).filter(r=>r.payload.date===day&&!r.payload.done).length}
 function p22Items(day){
  const rows=[...s.events.map(e=>({id:e.id,name:e.name,date:e.date,time:e.time,done:e.done,detail:s.people[e.who]||'',cloud:false})),...(p21Data?.events||[]).map(r=>({id:r.id,name:r.payload.name,date:r.payload.date,time:r.payload.time,done:r.payload.done,detail:r.payload.note||'',cloud:true}))];
- return rows.filter(e=>day?e.date===day:!e.done&&e.date>=p21Day()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const now=p21Day()+'T'+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());return rows.filter(e=>day?e.date===day:!e.done&&(e.date+'T'+e.time)>=now).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 }
-function p22Quick(){const next=p22Items()[0];return '<button class="rc22-quick" data-rc22="upcoming"><span class="rc22-cal-icon">'+icon('calendar')+'</span><span class="grow"><strong>นัดหมายถัดไป</strong><small>'+ (next?esc(fmtDate(next.date)+' · '+next.time+' · '+next.name):'แตะเพื่อดูนัดหมายและตาราง')+'</small></span>'+icon('chev')+'</button>'}
+function p22Quick(){const next=p22Items()[0];return '<button class="rc22-quick" data-rc22="upcoming"><span class="rc22-cal-icon">'+icon('calendar')+'</span><span class="grow"><strong>นัดหมายถัดไป</strong><small>'+ (next?esc(fmtDate(next.date)+' · '+next.time+' · '+next.name+' · '+(next.cloud?(p21Fresh?'Cloud':'Cloud · ยังไม่ยืนยันล่าสุด'):'Local')):'แตะเพื่อดูนัดหมายและตาราง')+'</small></span>'+icon('chev')+'</button>'}
 function p22Preview(day){
  if(!bcGateway.canUse())return;const items=p22Items(day);
  const rows=items.map(e=>'<button class="rc22-preview-row" '+(e.cloud?'data-rc21="appointment"':'data-act="edit-event"')+' data-id="'+esc(e.id)+'"><span class="rc22-preview-time">'+esc(e.time)+'</span><span class="grow"><strong>'+esc(e.name)+(e.done?' · เสร็จแล้ว':'')+'</strong><small>'+esc((day?'':fmtDate(e.date)+' · ')+(e.cloud?'Cloud · ครอบครัว':'Local · เครื่องนี้')+(e.detail?' · '+e.detail:''))+'</small></span>'+icon('chev')+'</button>').join('');
- sheet(day?fmtDate(day):'นัดหมายที่กำลังจะมาถึง','<div class="rc22-preview">'+(!p21Fresh?'<p class="muted">Cloud ยังไม่ได้ยืนยันข้อมูลล่าสุด · โปรดรีเฟรชก่อนแก้ไข</p>':'')+(rows||'<p class="muted">ไม่มีรายการในช่วงนี้</p>')+'<div class="p18-actions"><button class="primary full" data-rc21="appointment" data-date="'+esc(day||p21Day())+'">+ เพิ่มนัดร่วมกัน (Cloud)</button>'+(day?'<button class="outline full" data-rc22="local-add" data-date="'+esc(day)+'">+ เพิ่มกิจกรรมในเครื่อง</button>':'')+'</div></div>');
+ sheet(day?fmtDate(day):'นัดหมายที่กำลังจะมาถึง','<div class="rc22-preview">'+(day?rc5DayInfo(day):'')+(!p21Fresh?'<p class="muted">Cloud ยังไม่ได้ยืนยันข้อมูลล่าสุด · โปรดรีเฟรชก่อนแก้ไข</p>':'')+(rows||'<p class="muted">ไม่มีรายการในช่วงนี้</p>')+'<div class="p18-actions"><button class="primary full" data-rc21="appointment" data-date="'+esc(day||p21Day())+'">+ เพิ่มนัดร่วมกัน (Cloud)</button>'+(day?'<button class="outline full" data-rc22="local-add" data-date="'+esc(day)+'">+ เพิ่มกิจกรรมในเครื่อง</button>':'')+'</div></div>');
 }
 const p22Home=home,p22Schedule=schedule;
 home=function(){return p22Quick()+p22Home()};
@@ -510,7 +510,7 @@ schedule=function(){return p22Quick()+p22Schedule()};
 const p22Target='[data-act="f-day"][data-date],.rc4-week [data-act="rc4-date"][data-date]';
 let p22Press=null,p22Suppress=null;
 function p22Cancel(){if(p22Press){clearTimeout(p22Press.timer);p22Press=null}}
-document.addEventListener('pointerdown',e=>{p22Cancel();p22Suppress=null;const b=e.target.closest(p22Target);if(!b||!e.isPrimary||e.button!==0||e.pointerType==='mouse'||!bcGateway.canUse())return;const p={id:e.pointerId,x:e.clientX,y:e.clientY,button:b};p22Press=p;p.timer=setTimeout(()=>{if(p22Press!==p||!b.isConnected||document.hidden||!bcGateway.canUse())return;p22Suppress={date:b.dataset.date,until:Date.now()+1000};p22Press=null;selectedDate=b.dataset.date;p22Preview(selectedDate)},480)});
+document.addEventListener('pointerdown',e=>{p22Cancel();p22Suppress=null;const b=e.target.closest(p22Target);if(!b||!e.isPrimary||e.button!==0||e.pointerType==='mouse'||!bcGateway.canUse())return;const p={id:e.pointerId,x:e.clientX,y:e.clientY,button:b};p22Press=p;p.timer=setTimeout(()=>{if(p22Press!==p||!b.isConnected||document.hidden||!bcGateway.canUse())return;p22Suppress={date:b.dataset.date,until:Date.now()+1000};p22Press=null;p22Preview(b.dataset.date)},480)});
 document.addEventListener('pointermove',e=>{if(p22Press&&e.pointerId===p22Press.id&&Math.hypot(e.clientX-p22Press.x,e.clientY-p22Press.y)>10)p22Cancel()},{passive:true});
 for(const name of ['pointerup','pointercancel','lostpointercapture','scroll'])document.addEventListener(name,p22Cancel,{capture:true,passive:true});
 document.addEventListener('visibilitychange',p22Cancel);
