@@ -118,5 +118,12 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "develop": false,
+      "feature-*": false,
+      "main": true
+    }
+  }
 }
