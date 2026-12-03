@@ -1,6 +1,6 @@
 {
-  "name": "เจ้าตัวเล็ก · Family Space",
-  "short_name": "เจ้าตัวเล็ก",
+  "name": "9Ryth · Family Space",
+  "short_name": "9Ryth",
   "lang": "th",
   "start_url": "./",
   "scope": "./",
@@ -27,5 +27,5 @@
       "purpose": "any"
     }
   ],
-  "description": "พื้นที่ดูแลเจ้าตัวเล็กและครอบครัวร่วมกัน"
+  "description": "พื้นที่ดูแลลูกและครอบครัวร่วมกัน"
 }
