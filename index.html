@@ -584,4 +584,309 @@ body.dark header #baby-name,body.dark .side-brand .rc235-wordmark,body.dark .spl
 .splash-inner .splash-logo .rc30-loading-icon{width:100%;height:100%;display:block;object-fit:contain;border-radius:inherit}
 .splash-inner .splash-word .rc30-wordmark{display:block;width:100%;height:auto;object-fit:contain;margin:0 auto}
 @media(max-height:510px){#rc20-gate .rc23-scene{width:126px;height:126px;transform:none}#rc20-gate .rc23-gate-mark{width:82px;height:82px;border-radius:22px}#rc20-gate .rc23-gate-copy{width:min(55vw,175px)}}
+/* RC.30.2 — dashboard only; preserves RC.30 navigation and RC.29.1 calendar */
+main[data-screen=dashboard]{--d-accent:#a44569;--d-pink:#f9e6ed;--d-line:#ece5df}
+main[data-screen=dashboard] .dash-top{display:flex;align-items:center;padding:12px 16px;gap:12px;margin:8px 0 12px;border-radius:18px;background:linear-gradient(120deg,#fff8ee,#fdf5f5)}
+main[data-screen=dashboard] .dash-top .rc30-glass{width:44px;height:44px}
+main[data-screen=dashboard] .dash-top h2{margin:1px 0;font-size:19px;line-height:1.35}
+main[data-screen=dashboard] .dash-top p{margin:2px 0;font-size:12px;line-height:1.4}
+main[data-screen=dashboard] .tabs{min-height:40px;margin:8px 0 12px}
+main[data-screen=dashboard] .tabs button{min-height:36px;font-size:13px}
+main[data-screen=dashboard] .tabs button.active{background:#f5dce5;color:#853653;box-shadow:none}
+main[data-screen=dashboard] .dash-kpis{gap:10px}
+main[data-screen=dashboard] .dash-kpi{padding:12px;border-radius:16px;min-width:0;display:flex;flex-direction:column;gap:5px}
+main[data-screen=dashboard] .dash-kpi .row{gap:8px;align-items:center;min-height:32px}
+main[data-screen=dashboard] .dash-kpi .rc30-glass{width:32px;height:32px}
+main[data-screen=dashboard] .dash-kpi strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+main[data-screen=dashboard] .dash-kpi b{font-size:clamp(21px,2.3vw,28px);line-height:1.2;margin:2px 0 0}
+main[data-screen=dashboard] .dash-kpi small{font-size:12px;line-height:1.45;margin:0;color:var(--muted)}
+main[data-screen=dashboard] .dash-kpi.milk{background:#fff5e9}
+main[data-screen=dashboard] .dash-kpi.sleep{background:#f4edf9}
+main[data-screen=dashboard] .dash-kpi.diaper{background:#eef7ef}
+main[data-screen=dashboard] .dash-kpi.other{background:#fceef3}
+main[data-screen=dashboard] .h-quicklink{padding:10px 14px;min-height:58px;gap:10px;border-radius:16px}
+main[data-screen=dashboard] .h-quicklink .rc30-glass{width:34px;height:34px}
+main[data-screen=dashboard] .sectionhead{margin-bottom:8px}
+main[data-screen=dashboard] .sectionhead h2{font-size:clamp(17px,2vw,21px);line-height:1.4}
+main[data-screen=dashboard] .dash-card{padding:13px 15px;margin-top:0;border-radius:16px}
+main[data-screen=dashboard] .dash-card>.row{gap:10px}
+main[data-screen=dashboard] .dash-card>.row+.row{margin-top:10px}
+main[data-screen=dashboard] .dash-card .rc30-glass{width:34px;height:34px}
+main[data-screen=dashboard] .dash-card .empty{min-height:94px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+main[data-screen=dashboard] .dash-card .empty p{margin:0;font-size:13px}
+main[data-screen=dashboard] .dash-card .empty .rc30-glass{width:32px;height:32px}
+main[data-screen=dashboard] .dash-card .link{margin-top:8px;font-size:13px}
+main[data-screen=dashboard] .notice{font-size:12px;line-height:1.5;padding:8px 11px;border-radius:12px}
+main[data-screen=dashboard] .rc5-growth{padding:14px;border-radius:18px}
+main[data-screen=dashboard] .rc10-growth-grid{gap:14px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+main[data-screen=dashboard] .rc10-weight-panel{min-width:0;gap:5px}
+main[data-screen=dashboard] .rc10-weight-panel>.row .rc30-glass{width:36px;height:36px}
+main[data-screen=dashboard] .rc10-weight-panel h2{font-size:19px;margin:2px 0}
+main[data-screen=dashboard] .rc10-weight-panel .rc5-weight{font-size:27px;line-height:1.2;margin:5px 0 0}
+main[data-screen=dashboard] .rc10-weight-panel>.muted{margin:0;font-size:13px}
+main[data-screen=dashboard] .rc10-weight-panel .empty{flex:0 0 auto;min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;font-size:13px}
+main[data-screen=dashboard] .rc10-weight-panel .empty .rc30-glass{width:30px;height:30px}
+main[data-screen=dashboard] .link{color:var(--d-accent)}
+main[data-screen=dashboard] .rc5-growth-actions .primary{background:var(--d-accent);color:#fff}
+body.dark main[data-screen=dashboard]{--d-accent:#e6a4bd}
+body.dark main[data-screen=dashboard] .rc5-growth-actions .primary{color:#35202a}
+main[data-screen=dashboard] .rc5-growth-actions{gap:8px;margin-top:6px}
+main[data-screen=dashboard] .rc5-growth-actions button{min-height:44px;font-size:13px;padding:8px 10px;white-space:normal}
+main[data-screen=dashboard] .rc10-baby-panel{justify-content:flex-start;gap:6px;padding:12px;border-radius:16px;background:#fcf6f0}
+main[data-screen=dashboard] .rc10-baby-heading{font-size:12px;letter-spacing:.035em}
+main[data-screen=dashboard] .rc10-baby-stage{font-size:13px}
+main[data-screen=dashboard] .rc11-art{width:100%;max-width:178px;aspect-ratio:1;border-radius:12px;background:transparent}
+main[data-screen=dashboard] .rc11-placeholder{font-size:12px;line-height:1.5;padding:6px;color:var(--muted)}
+main[data-screen=dashboard] .rc11-placeholder .rc30-glass{width:42px;height:42px;margin:0 auto 8px;display:grid}
+main[data-screen=dashboard] .rc11-placeholder p{margin:0}
+main[data-screen=dashboard] .rc10-baby-panel[data-rc302-state=missing] .rc11-art{max-width:none;aspect-ratio:auto;min-height:90px}
+main[data-screen=dashboard] .rc10-baby-panel:not([data-rc302-state=ready]) :is(.rc10-baby-speech,.rc10-spin,.rc10-spin-hint){display:none}
+main[data-screen=dashboard] .rc10-baby-panel .rc11-upload,main[data-screen=dashboard] .rc10-baby-panel .rc10-baby-settings{min-height:36px;font-size:12px}
+main[data-screen=dashboard] .rc11-note{font-size:10px;line-height:1.45;max-width:100%}
+body.dark main[data-screen=dashboard] .dash-top{background:linear-gradient(120deg,#40362d,#3c2d35);color:var(--ink)}
+body.dark main[data-screen=dashboard] .tabs button.active{background:#704258;color:#fff2f7}
+body.dark main[data-screen=dashboard] .dash-kpi.milk{background:#42372b}
+body.dark main[data-screen=dashboard] .dash-kpi.sleep{background:#40354c}
+body.dark main[data-screen=dashboard] .dash-kpi.diaper{background:#304238}
+body.dark main[data-screen=dashboard] .dash-kpi.other{background:#49343e}
+body.dark main[data-screen=dashboard] .rc10-baby-panel{background:#352d2b;color:var(--ink)}
+@media(max-width:640px){main[data-screen=dashboard] .rc10-growth-grid{grid-template-columns:minmax(0,1fr)}main[data-screen=dashboard] .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}main[data-screen=dashboard] .dash-kpi{padding:10px;gap:4px}main[data-screen=dashboard] .dash-kpi .rc30-glass{width:28px;height:28px}main[data-screen=dashboard] .dash-kpi strong{font-size:12px}main[data-screen=dashboard] .rc5-growth{padding:12px}main[data-screen=dashboard] .rc10-baby-panel{padding:10px}}
+
+/* RC.30.3 — care page only; preserve data, navigation and action handlers */
+main[data-screen=care]{--care-accent:#a44569;--care-pink:#f5dce5}
+main[data-screen=care]>.eyebrow{color:var(--care-accent)}
+main[data-screen=care]>h1{font-size:clamp(24px,3vw,30px);margin:3px 0 4px;line-height:1.35}
+main[data-screen=care]>p.muted{margin:0 0 10px;font-size:13px}
+main[data-screen=care] .h-quicklink{min-height:58px;padding:10px 14px;gap:10px;border-radius:16px}
+main[data-screen=care] .h-quicklink .rc30-glass{width:34px;height:34px}
+main[data-screen=care] .section{margin:12px 0}
+main[data-screen=care] .sectionhead{margin-bottom:8px}
+main[data-screen=care] .sectionhead h2{font-size:clamp(17px,2vw,21px);line-height:1.4;margin:0}
+main[data-screen=care] .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0}
+main[data-screen=care] .quick button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:66px;padding:10px 12px;border-radius:16px;text-align:left;font-size:14px;line-height:1.4;font-weight:600;box-shadow:0 3px 10px #8b5e3b06}
+main[data-screen=care] :is(.quick,.care-summary,.timeline) .circle{display:grid;place-items:center;width:auto;height:auto;flex:none;background:none!important;box-shadow:none!important;border:0;padding:0;margin:0;overflow:visible}
+main[data-screen=care] .quick .rc30-glass{width:36px;height:36px}
+main[data-screen=care] .datebar{display:flex;align-items:center;gap:8px;margin:10px 0}
+main[data-screen=care] .datebar .iconbtn{width:44px;height:44px;flex:0 0 44px;border-radius:12px}
+main[data-screen=care] .datebar input{flex:1;min-width:0;width:100%;min-height:44px;padding:8px 12px;font-size:16px;border-radius:12px}
+main[data-screen=care] .tabs{display:flex;min-height:44px;margin:0 0 10px;padding:3px;gap:2px;border-radius:14px;background:var(--cream)}
+main[data-screen=care] .tabs button{flex:1;min-width:0;min-height:38px;padding:4px 2px;font-size:13px;border-radius:11px;white-space:nowrap}
+main[data-screen=care] .tabs button.active{background:var(--care-pink);color:#853653;box-shadow:none}
+main[data-screen=care] .care-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;border:0;background:none;margin:0 0 12px}
+main[data-screen=care] .sum{display:flex;min-width:0;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+main[data-screen=care] .sum>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:9px;row-gap:0;min-width:0;width:100%}
+main[data-screen=care] .sum .circle{grid-row:1/3}
+main[data-screen=care] .sum .rc30-glass{width:30px;height:30px}
+main[data-screen=care] .sum b{font-size:22px;line-height:1.15;margin:0;font-variant-numeric:tabular-nums}
+main[data-screen=care] .sum small{font-size:12px;color:var(--muted);line-height:1.4;white-space:normal}
+/* Counts are not targets or completion percentages. Preserve original counts, omit relative bars visually. */
+main[data-screen=care] .sum .bar{display:none}
+main[data-screen=care] .timeline{padding:0;border:0;background:transparent;gap:8px;box-shadow:none}
+main[data-screen=care] .timeline .empty{min-height:104px;border:1px dashed var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--card);text-align:center}
+main[data-screen=care] .timeline .empty .rc30-glass{width:32px;height:32px}
+main[data-screen=care] .timeline .empty p{margin:0;font-size:13px;color:var(--muted)}
+main[data-screen=care] .timeline .entry{min-height:58px;gap:10px;border-radius:14px;padding:8px 10px;align-items:center}
+main[data-screen=care] .timeline .entry .rc30-glass{width:32px;height:32px}
+main[data-screen=care] .timeline .entry .grow{min-width:0;overflow-wrap:anywhere}
+main[data-screen=care] .timeline .entry .iconbtn{min-width:44px;min-height:44px}
+main[data-screen=care] :is(button,input):focus-visible{outline:2px solid var(--care-accent);outline-offset:2px}
+body.dark main[data-screen=care]{--care-accent:#f2a8c1;--care-pink:#704258}
+body.dark main[data-screen=care] .tabs button.active{color:#fff2f7}
+@media(max-width:640px){main[data-screen=care] .quick{gap:6px}main[data-screen=care] .quick button{min-height:78px;flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:8px 3px;font-size:12px}main[data-screen=care] .quick .rc30-glass{width:32px;height:32px}main[data-screen=care] .sum{padding:8px 5px;justify-content:center}main[data-screen=care] .sum>div:first-child{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}main[data-screen=care] .sum .rc30-glass{width:26px;height:26px}main[data-screen=care] .sum b{font-size:20px}main[data-screen=care] .sum small{font-size:11px}main[data-screen=care] .tabs button{font-size:12px}main[data-screen=care] .care-summary{gap:6px}}
+
+/* RC.30.4 — health, lists and family only; preserve other screens and data. */
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]){--r304-accent:#a44569;--r304-soft:#f9e6ed;--r304-active:#853653;--r304-edge:#e8c2d1;gap:12px}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .eyebrow{color:var(--r304-accent)}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .visual-title{display:flex;align-items:center;gap:12px;margin:0 0 4px;min-width:0}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .visual-title .rc30-glass{width:40px;height:40px}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .visual-title h1{font-size:clamp(23px,3vw,29px);margin:2px 0;line-height:1.35}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .visual-title p{font-size:13px;margin:0}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .section{margin:10px 0;min-width:0}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .sectionhead{margin-bottom:9px;gap:8px;flex-wrap:wrap}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) :is(.sectionhead h2,.row.between h2){font-size:clamp(17px,2vw,21px);line-height:1.4;margin:0}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) :is(.primary,.outline){min-height:44px;border-radius:12px;padding:8px 14px;font-size:13px}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .primary{background:var(--r304-accent);color:#fff}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .outline{color:var(--r304-accent)}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:100px;padding:14px;text-align:center;color:var(--muted)}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .empty .rc30-glass{width:32px;height:32px}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .empty p{font-size:13px;margin:0}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) .notice{font-size:12px;line-height:1.6;padding:10px 12px;border-radius:12px;margin:6px 0}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) :is(.circle,.h-row .circle):has(.rc30-glass){width:auto;height:auto;background:transparent!important;border:0;box-shadow:none;flex:none;overflow:visible}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) :is(.entry,.listrow) .rc30-glass{width:30px;height:30px}
+main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) :is(button,a,input,select):focus-visible{outline:2px solid var(--r304-accent);outline-offset:2px}
+/* Health */
+main[data-screen=childhealth] .h-hero{display:flex;align-items:center;padding:12px 14px;gap:12px;border-radius:16px;margin:0;background:var(--card);border:1px solid var(--line)}
+main[data-screen=childhealth] .h-hero .rc30-glass{width:40px;height:40px}
+main[data-screen=childhealth] .h-hero h2{font-size:19px;margin:0}
+main[data-screen=childhealth] .h-hero p{font-size:13px;margin:2px 0 0}
+main[data-screen=childhealth] .h-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+main[data-screen=childhealth] .h-module{display:flex;align-items:center;text-align:left;min-width:0;min-height:66px;gap:9px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+main[data-screen=childhealth] .h-module .rc30-glass{width:34px;height:34px}
+main[data-screen=childhealth] .h-module span:not(.rc30-glass){min-width:0}
+main[data-screen=childhealth] .h-module b{font-size:14px;display:block;line-height:1.4}
+main[data-screen=childhealth] .h-module small{display:block;font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+main[data-screen=childhealth] :is(.h-module.selected,.h-kpi.chosen){background:var(--r304-soft);border-color:var(--r304-edge);color:var(--r304-active)}
+main[data-screen=childhealth] .h-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+main[data-screen=childhealth] .h-kpi{padding:10px 12px;border-radius:14px;min-width:0;text-align:left;min-height:82px}
+main[data-screen=childhealth] .h-kpi b{font-size:22px;display:block;font-variant-numeric:tabular-nums;line-height:1.4}
+main[data-screen=childhealth] .h-kpi small{display:block;font-size:12px;line-height:1.45;white-space:normal}
+main[data-screen=childhealth] .h-chart-card{padding:14px;border-radius:16px;margin:0}
+main[data-screen=childhealth] .h-chart-card h3{font-size:15px;margin:0}
+main[data-screen=childhealth] .h-chart{display:block;max-height:260px;width:100%}
+main[data-screen=childhealth] .h-chart-card .empty{min-height:106px}
+main[data-screen=childhealth] .h-refbox{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 18px;padding:8px 0;font-size:12px}
+main[data-screen=childhealth] .h-refbox details[open]{flex-basis:100%}
+main[data-screen=childhealth] .h-summary .rc30-glass{width:36px;height:36px}
+main[data-screen=childhealth] .timeline{box-shadow:none}
+/* Lists */
+main[data-screen=lists] .tabs{display:flex;gap:4px;padding:3px;background:var(--cream);border-radius:14px;margin:0}
+main[data-screen=lists] .tabs button{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:6px;border-radius:11px;font-size:13px;white-space:normal}
+main[data-screen=lists] .tabs .rc30-glass{width:26px;height:26px}
+main[data-screen=lists] .tabs button.active{background:var(--r304-soft);color:var(--r304-active);box-shadow:none}
+main[data-screen=lists] .section.card{padding:12px;border-radius:16px;margin:0}
+main[data-screen=lists] .section.card:has(>.empty){border-style:dashed;box-shadow:none}
+main[data-screen=lists] .listrow .iconbtn{min-width:44px;min-height:44px}
+/* Family Cloud and Local remain separate. */
+main[data-screen=family] :is(.rc238-panel,.p18-cell){padding:14px 16px;border-radius:16px;margin:0;min-width:0}
+main[data-screen=family] .rc238-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+main[data-screen=family] .rc238-heading h2,main[data-screen=family] .p18-cell h2{font-size:20px;margin:3px 0}
+main[data-screen=family] .rc238-heading p{font-size:12px;margin:3px 0;color:var(--muted)}
+main[data-screen=family] .rc238-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+main[data-screen=family] .rc238-metrics>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:center;text-align:left;padding:9px 12px;background:var(--greenbg,#e4efe4);border-radius:12px;min-width:0}
+main[data-screen=family] .rc238-metrics .rc30-glass{grid-row:1/3;width:30px;height:30px}
+main[data-screen=family] .rc238-metrics strong{font-size:21px;line-height:1.3}
+main[data-screen=family] .rc238-metrics small{font-size:12px}
+main[data-screen=family] :is(.rc238-actions,.rc304-cloud-actions,.bc-family-actions){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0;min-width:0}
+main[data-screen=family] :is(.rc238-actions,.rc304-cloud-actions,.bc-family-actions)>button{margin:0;white-space:normal;width:100%;min-width:0}
+main[data-screen=family] .rc238-filters{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+main[data-screen=family] .rc238-filters button{min-height:36px;border-radius:10px;padding:6px 10px;font-size:12px}
+main[data-screen=family] .bc-family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+main[data-screen=family] .bc-family-grid button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;text-align:left;align-content:center;align-items:center;padding:12px;min-height:70px;border-radius:14px;min-width:0}
+main[data-screen=family] .bc-family-grid .rc30-glass{grid-row:1/3;width:34px;height:34px}
+main[data-screen=family] .bc-family-grid strong{font-size:14px;line-height:1.4}
+main[data-screen=family] .bc-family-grid small{font-size:12px;line-height:1.4;white-space:normal;color:var(--muted)}
+main[data-screen=family] .bc-family-grid button.active{background:var(--r304-soft);border-color:var(--r304-edge);color:var(--r304-active)}
+main[data-screen=family] .rc304-handover{padding:12px;border-radius:16px}
+main[data-screen=family] .rc304-handover>.card{border:0;box-shadow:none;padding:0;background:transparent;margin:0}
+main[data-screen=family] .rc304-handover .empty{min-height:84px}
+main[data-screen=family] .rc304-handover p.muted{font-size:13px;margin:6px 0}
+main[data-screen=family] .bc-reminder{padding:12px 14px;border-radius:14px;margin:0}
+main[data-screen=family] .bc-reminder :is(p,small){font-size:12px;line-height:1.5;margin:5px 0}
+body.dark main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]){--r304-accent:#a44569;--r304-soft:#593746;--r304-active:#ffe5ed;--r304-edge:#90566c}
+body.dark main:is([data-screen=childhealth],[data-screen=lists],[data-screen=family]) :is(.eyebrow,.outline){color:#f1adc5}
+@media(max-width:640px){main[data-screen=childhealth] .h-modules,main[data-screen=family] .bc-family-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}main[data-screen=childhealth] .h-module{padding:8px;gap:7px;min-height:64px}main[data-screen=childhealth] .h-module .rc30-glass,main[data-screen=family] .bc-family-grid .rc30-glass{width:30px;height:30px}main[data-screen=childhealth] .h-kpi{padding:8px;min-height:86px}main[data-screen=childhealth] .h-kpi b{font-size:19px}main[data-screen=lists] .tabs button{font-size:12px;gap:4px;padding:4px}main[data-screen=lists] .tabs .rc30-glass{width:22px;height:22px}main[data-screen=family] .rc238-metrics>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:8px 4px}main[data-screen=family] .rc238-metrics .rc30-glass{width:26px;height:26px}main[data-screen=family] .rc238-metrics strong{font-size:19px}main[data-screen=family] :is(.rc238-actions,.rc304-cloud-actions,.bc-family-actions){grid-template-columns:1fr;gap:6px}main[data-screen=family] .bc-family-grid button{grid-template-columns:30px minmax(0,1fr);padding:9px;gap:0 7px;min-height:68px}main[data-screen=family] .bc-family-grid small{font-size:11px}}
+
+/* RC.30.5 — monitor page only */
+main[data-screen=monitor] .rc305-title{gap:10px;margin-bottom:4px}
+main[data-screen=monitor] .rc305-title .rc30-glass{width:40px;height:40px}
+main[data-screen=monitor] .rc305-title h1{margin:1px 0;font-size:clamp(22px,2.4vw,27px);line-height:1.35}
+main[data-screen=monitor] .rc305-title .muted{margin:2px 0;font-size:13px}
+main[data-screen=monitor] .rc305-monitor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:12px;max-width:none;align-items:start;min-width:0}
+main[data-screen=monitor] .rc305-live{min-width:0;display:grid;gap:8px}
+main[data-screen=monitor] .rc305-live-head h2,main[data-screen=monitor] .rc305-devices h2{font-size:19px;margin:0;line-height:1.4}
+main[data-screen=monitor] .rc305-offline{aspect-ratio:auto;min-height:0;height:clamp(180px,23vw,280px);border-radius:18px;padding:18px;background:linear-gradient(145deg,#f1f9fc,#e5f1f6);color:#315e70;text-align:center}
+main[data-screen=monitor] .rc305-offline .rc30-glass{width:48px;height:48px;margin:0 auto 8px}
+main[data-screen=monitor] .rc305-offline b{font-size:17px;line-height:1.4;margin:0 0 3px}
+main[data-screen=monitor] .rc305-offline p{font-size:12px;margin:0;line-height:1.5}
+main[data-screen=monitor] .rc5-monitor-grid{grid-template-columns:1fr;gap:10px;padding-top:33px;min-width:0}
+main[data-screen=monitor] .rc5-monitor-grid .card{padding:12px 14px;border-radius:16px;display:grid;gap:7px;min-width:0;justify-items:start;margin:0}
+main[data-screen=monitor] .rc305-detect-title{display:flex;gap:9px;align-items:center;min-width:0}
+main[data-screen=monitor] .rc305-detect-title .rc30-glass{width:34px;height:34px}
+main[data-screen=monitor] .rc305-detect-title h3{margin:0;font-size:15px;line-height:1.4}
+main[data-screen=monitor] .rc305-detect-title p,main[data-screen=monitor] .rc305-detail{margin:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+main[data-screen=monitor] .rc5-monitor-status{font-size:11px;line-height:1.4;padding:5px 9px;max-width:100%;white-space:normal;align-self:center;gap:5px;background:var(--cream);color:var(--muted)}
+main[data-screen=monitor] .rc5-monitor-status:before{width:6px;height:6px;flex:none;background:#998d85}
+main[data-screen=monitor] .rc305-devices,main[data-screen=monitor] .rc305-monitor>.notice{grid-column:1/-1;min-width:0}
+main[data-screen=monitor] .rc305-devices{padding:14px 16px;border-radius:16px;display:grid;gap:8px;margin:0}
+main[data-screen=monitor] .rc305-device-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+main[data-screen=monitor] .rc305-device-row .rc30-glass{width:32px;height:32px}
+main[data-screen=monitor] .rc305-device-row strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+main[data-screen=monitor] .rc305-device-row p,main[data-screen=monitor] .rc305-privacy p{font-size:12px;line-height:1.5;margin:1px 0;overflow-wrap:anywhere}
+main[data-screen=monitor] .rc305-privacy{display:flex;align-items:center;gap:8px}
+main[data-screen=monitor] .rc305-privacy .rc30-glass{width:26px;height:26px}
+main[data-screen=monitor] .rc305-monitor>.notice{font-size:12px;line-height:1.5;padding:10px 12px;border-radius:12px;margin:0}
+body.dark main[data-screen=monitor] .rc305-offline{background:linear-gradient(145deg,#26363e,#304650);color:#e0f2fa}
+@media(max-width:900px){main[data-screen=monitor] .rc305-monitor{grid-template-columns:minmax(0,1fr)}main[data-screen=monitor] .rc5-monitor-grid{padding-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}main[data-screen=monitor] .rc305-offline{height:clamp(164px,42vw,250px)}}
+@media(max-width:460px){main[data-screen=monitor] .rc305-title .rc30-glass{width:36px;height:36px}main[data-screen=monitor] .rc305-monitor{gap:10px}main[data-screen=monitor] .rc5-monitor-grid .card{padding:10px;gap:6px}main[data-screen=monitor] .rc305-detect-title{gap:6px;align-items:flex-start;flex-direction:column}main[data-screen=monitor] .rc305-detect-title .rc30-glass{width:30px;height:30px}main[data-screen=monitor] .rc305-detect-title h3{font-size:14px}main[data-screen=monitor] .rc305-device-row{grid-template-columns:28px minmax(0,1fr);gap:7px}main[data-screen=monitor] .rc305-device-row .rc30-glass{width:28px;height:28px}main[data-screen=monitor] .rc305-device-row>.rc5-monitor-status{grid-column:2;justify-self:start}main[data-screen=monitor] .rc305-devices{padding:12px}main[data-screen=monitor] .rc305-offline .rc30-glass{width:40px;height:40px}}
+
+
+/* RC.31 — final page refinement: Home, Calendar, Knowledge. Scoped to page. */
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]){--r31-accent:#a44569;--r31-soft:#f5dce5;--r31-on:#853653;--r31-edge:#e8c2d1}
+body.dark main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]){--r31-accent:#f0a9c2;--r31-soft:#593746;--r31-on:#ffe5ed;--r31-edge:#90566c}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) .eyebrow{color:var(--r31-accent)}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) :is(.empty,.visual-title) .rc30-glass{width:40px;height:40px}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) .empty{min-height:96px;padding:12px;text-align:center}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) .empty .rc30-glass{width:32px;height:32px;margin:0 auto 6px}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) .empty p{font-size:13px;margin:0}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) .notice{font-size:12px;line-height:1.55;border-radius:12px;padding:9px 12px}
+main:is([data-screen=home],[data-screen=schedule],[data-screen=knowledge]) :is(button,a,input,select):focus-visible{outline:2px solid var(--r31-accent);outline-offset:2px}
+/* Home: do not resize the approved photo/banner art or alter pregnancy calculation. */
+main[data-screen=home] .home-intro h1{font-size:clamp(24px,3vw,30px);margin:2px 0}
+main[data-screen=home] .rc6-toolbar{gap:8px;margin:8px 0}
+main[data-screen=home] .rc6-widget-grid{gap:12px}
+main[data-screen=home] .rc6-widget .section{margin:0;min-width:0}
+main[data-screen=home] .rc6-widget .card,main[data-screen=home] .rc5-monitor-card{padding:12px 14px;border-radius:16px}
+main[data-screen=home] .rc6-widget .sectionhead h2{font-size:clamp(17px,2vw,21px)}
+main[data-screen=home] .rc6-widget .rc30-glass{width:32px;height:32px}
+main[data-screen=home] :is(.circle,.rc22-cal-icon,.rc238-home-icon,.ryth-shortcut-icon,.rc237-tile-icon):has(.rc30-glass){background:transparent!important;box-shadow:none;border:0;width:auto;height:auto;flex:none;overflow:visible;padding:0}
+main[data-screen=home] :is(.rc22-quick,.rc238-home,.ryth-today-shortcut){padding:10px 12px;border-radius:15px;gap:10px;min-height:58px}
+main[data-screen=home] :is(.rc22-quick,.rc238-home,.ryth-today-shortcut) .rc30-glass{width:36px;height:36px}
+main[data-screen=home] :is(.rc22-quick,.rc238-home,.ryth-today-shortcut) small{font-size:12px;line-height:1.45;white-space:normal}
+main[data-screen=home] .rc237-tile .rc30-glass{width:28px;height:28px}
+main[data-screen=home] .rc6-widget .stat{min-height:90px;padding:10px;gap:3px}
+main[data-screen=home] .rc6-widget .stat b{font-size:clamp(16px,2.2vw,22px);line-height:1.25}
+main[data-screen=home] .rc6-widget .stat small{font-size:12px;line-height:1.4}
+main[data-screen=home] .rc6-widget .dash-link{min-height:58px;padding:10px;gap:8px}
+main[data-screen=home] .rc6-widget .rc5-monitor-card{gap:10px}
+main[data-screen=home] .rc6-widget .rc5-monitor-card>.rc30-glass{width:40px;height:40px}
+main[data-screen=home] .rc6-widget .rc4-week{gap:3px}
+main[data-screen=home] .rc6-widget .rc4-week button{min-width:0;min-height:44px}
+main[data-screen=home] .rc6-widget .rc10-growth-grid{align-items:start;gap:12px}
+main[data-screen=home] .rc6-widget .rc10-weight-panel .empty{flex:0 0 auto;min-height:92px}
+main[data-screen=home] .rc6-widget .rc11-art{max-width:178px}
+main[data-screen=home] .rc6-widget .rc10-baby-panel{padding:10px;gap:6px}
+main[data-screen=home] .rc6-widget .rc10-baby-panel[data-rc302-state=missing] .rc11-art{max-width:none;aspect-ratio:auto;min-height:90px}
+main[data-screen=home] .rc6-widget .rc10-baby-panel:not([data-rc302-state=ready]) :is(.rc10-baby-speech,.rc10-spin,.rc10-spin-hint){display:none}
+main[data-screen=home] .rc6-widget .rc11-placeholder .rc30-glass{width:36px;height:36px;margin:0 auto 7px}
+main[data-screen=home] .rc6-widget .rc11-placeholder p{margin:0}
+main[data-screen=home] .rc6-widget :is(.rc11-upload,.rc10-baby-settings){min-height:36px}
+/* Calendar: keep RC.29.1 44–48px day target, lunar logic, edit routes and Cloud/Local. */
+main[data-screen=schedule] .rc301-title{gap:10px;margin:0 0 10px}
+main[data-screen=schedule] .rc301-title>.rc30-glass{width:38px;height:38px}
+main[data-screen=schedule] .rc301-title h1{font-size:clamp(23px,3vw,28px)}
+main[data-screen=schedule] .rc301-title .rc301-add{background:#a44569;color:#fff}
+main[data-screen=schedule] .rc301-month,main[data-screen=schedule] .rc301-agenda{border-radius:16px}
+main[data-screen=schedule] .rc301-agenda-head .rc30-glass{width:30px;height:30px}
+main[data-screen=schedule] .rc31-agenda-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+main[data-screen=schedule] .rc31-agenda-title>div{min-width:0}
+main[data-screen=schedule] .rc31-agenda-empty{display:flex;align-items:center;gap:9px;padding:12px 2px;font-size:13px;color:var(--muted)}
+main[data-screen=schedule] .rc31-agenda-empty .rc30-glass{width:30px;height:30px}
+main[data-screen=schedule] .rc301-tools button{min-height:44px}
+main[data-screen=schedule] .rc301-legend{line-height:1.4}
+/* Knowledge: preserve article imagery, text, references and the existing search engine. */
+main[data-screen=knowledge] .rc31-knowledge-title{gap:10px;margin:0 0 6px}
+main[data-screen=knowledge] .rc31-knowledge-title h1{font-size:clamp(22px,3vw,28px);margin:2px 0;line-height:1.35}
+main[data-screen=knowledge] .rc31-knowledge-title p{font-size:13px;margin:0}
+main[data-screen=knowledge] .kb-hero{min-height:clamp(124px,17vw,176px);margin:8px 0 12px;border-radius:18px}
+main[data-screen=knowledge] .kb-engine-entry{padding:12px 14px;min-height:64px;margin:8px 0;border-radius:16px;gap:10px}
+main[data-screen=knowledge] .kb-engine-entry .rc30-glass{width:36px;height:36px}
+main[data-screen=knowledge] .kb-engine-entry .rc31-engine-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+main[data-screen=knowledge] .bc-age{padding:12px 14px;border-radius:16px;gap:8px;margin:8px 0}
+main[data-screen=knowledge] .bc-age .rc30-glass{width:34px;height:34px}
+main[data-screen=knowledge] .bc-age .row{gap:8px}
+main[data-screen=knowledge] .bc-age select,main[data-screen=knowledge] .kb-search{min-height:44px;font-size:16px;border-radius:12px}
+main[data-screen=knowledge] .kb-search{margin:8px 0}
+main[data-screen=knowledge] .kb-filters{gap:5px;padding:3px 0 6px}
+main[data-screen=knowledge] :is(.kb-filters,.kb-actions) button{min-height:40px;border-radius:11px;font-size:13px;padding:7px 10px;white-space:nowrap}
+main[data-screen=knowledge] :is(.kb-filters,.kb-actions) button.active{background:var(--r31-soft);color:var(--r31-on);border-color:var(--r31-edge);box-shadow:none}
+main[data-screen=knowledge] .kb-actions{gap:6px;margin:6px 0}
+main[data-screen=knowledge] .kb-list{gap:10px}
+main[data-screen=knowledge] .kb-card{padding:10px 12px;gap:10px;border-radius:15px;min-width:0}
+main[data-screen=knowledge] .kb-card .grow{min-width:0;overflow-wrap:anywhere}
+main[data-screen=knowledge] .kb-card .kb-thumb{width:54px;height:62px;flex-basis:54px;border-radius:12px}
+main[data-screen=knowledge] .kb-card .kb-thumb .rc30-glass{width:36px;height:36px}
+main[data-screen=knowledge] .kb-card strong{font-size:15px;line-height:1.45}
+main[data-screen=knowledge] .kb-card :is(.kb-meta,.kb-type,.kb-summary){font-size:12px;line-height:1.5}
+@media(max-width:640px){main[data-screen=home] .rc6-widget .stat{padding:8px;min-height:84px}main[data-screen=home] .rc6-widget .stat .rc30-glass{width:28px;height:28px}main[data-screen=home] .rc6-widget .rc10-growth-grid{grid-template-columns:minmax(0,1fr)}main[data-screen=home] .rc6-widget .stat small{font-size:11px}main[data-screen=schedule] .rc301-title{gap:6px}main[data-screen=schedule] .rc301-title>.rc30-glass{width:32px;height:32px}main[data-screen=knowledge] .kb-list{grid-template-columns:minmax(0,1fr)}main[data-screen=knowledge] .kb-card .kb-thumb{width:50px;height:58px;flex-basis:50px}main[data-screen=knowledge] .kb-engine-entry{padding:10px}main[data-screen=knowledge] .bc-age{padding:10px}}
+
 </style></head><body><section id="rc20-gate" role="status"><div class="rc23-scene" aria-hidden="true"><i class="rc23-orbit rc23-orbit-a"></i><i class="rc23-orbit rc23-orbit-b"></i><i class="rc23-spark rc23-spark-a"></i><i class="rc23-spark rc23-spark-b"></i><i class="rc23-spark rc23-spark-c"></i><div class="rc23-gate-mark"><img class="rc235-mark rc30-loading-icon" src="./assets/brand/rythee-icon-192.png" width="192" height="192" alt="" fetchpriority="high" decoding="async"></div></div><div class="rc23-gate-copy"><strong aria-label="9Rythee"><img class="rc30-wordmark" src="./assets/brand/rythee-master.png" width="640" height="174" alt="9Rtyhee — A Little more love, everyday" decoding="async" draggable="false"></strong><span lang="en">Family Space</span></div><div class="rc22-progress" aria-hidden="true"></div><p id="rc20-gate-message">กำลังตรวจสอบการเข้าสู่ระบบ…</p><button id="rc20-gate-retry" type="button">โหลดใหม่</button><button id="rc20-gate-logout" type="button" hidden>ลองออกจากระบบอีกครั้ง</button></section><div class="shell"><aside class="desktop-sidebar" id="desktop-sidebar" aria-label="เมนูสำหรับหน้าจอใหญ่"></aside><header><div class="brandmark" id="logo"></div><div class="grow"><div class="brand" id="baby-name"><img class="rc30-wordmark" src="./assets/brand/rythee-master.png" width="640" height="174" alt="9Rtyhee — A Little more love, everyday" decoding="async" draggable="false"></div><div class="sub"><span class="rc235-subtitle" lang="en">Family Space</span></div></div><button class="iconbtn" id="theme" aria-label="สลับโหมดกลางคืน"></button><button class="rc15-child-chip" id="profile" aria-label="แก้ไขโปรไฟล์ลูก"></button><details class="rc23-account" id="rc23-account"><summary aria-label="เมนูบัญชีและการตั้งค่า"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span id="rc23-dot" class="rc23-dot" aria-hidden="true"></span></summary><div class="rc23-account-panel"><div class="rc23-account-head"><span class="rc23-account-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></span><div class="grow"><strong id="rc20-user"></strong><span id="rc20-cloud-status" role="status">Cloud รอตรวจสอบ</span></div></div><a href="./cloud-account.html?view=cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8zM14 3v5h5M8 13h8M8 17h5"/></svg><span>บันทึก Pilot เดิม</span><span aria-hidden="true">›</span></a><button id="rc20-legacy" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>สำรองข้อมูลเดิม</span><span aria-hidden="true">›</span></button><button id="rc20-logout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6m4-4 4-4-4-4m-6 4h10"/></svg><span>ออกจากระบบ</span><span aria-hidden="true">›</span></button></div></details></header><div id="bc-status" class="bc-status" role="status" aria-live="polite" hidden></div><main id="main"></main><nav id="nav" class="nav" aria-label="เมนูหลัก"></nav></div><div id="splash" class="splash hide" aria-hidden="true"></div><div id="modal"></div><div id="toast" class="toast hide" role="status"></div><script src="./src/app-gateway.js"></script><script src="./src/dashboard.js"></script></body></html>
