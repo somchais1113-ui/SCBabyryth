@@ -1,0 +1,18 @@
+# RC.32.3 — Cloud integration security release gate (local draft)
+
+Baseline: develop `5ef303d2f6e1a04df1738a3ed0726b658f820fbf`. The enclosed RC.32.2 package is copied without modification. Apply its hash-guarded local patch before staging. No production database operation, Git write, or provider call was made in RC.32.3.
+
+## Local results
+- Existing OCR mock suite: 36/36 passed using the prior local test checkout. New staging-environment guard suite: 10/10 passed. Staging script parses and dry-run succeeds without network access.
+- PostgreSQL/psql not available here. SQL has not been executed; actual RLS, RPC, quota concurrency and database integration remain unverified. No real credentials included.
+
+## Staging setup and execution
+1. Provision an isolated disposable Supabase project, not the existing family production project. Apply reviewed foundation and RC32 candidate SQL then the RC322 quota release from the enclosed patch; check schema state before applying. Do not replay a migration on an existing table. Run security advisors. Use the matching staging backend in the web app and server configuration; the current application gateway has a production URL, so do not use it unchanged for staging browser tests.
+2. Create three confirmed synthetic users: owner and caregiver in one fresh family; outsider in another. No actual medical data. Use short-lived user access tokens obtained through normal staging authentication. Provide through local environment only: RC323_DISPOSABLE_STAGING=YES, RC323_STAGING_URL, RC323_STAGING_PROJECT, RC323_PUBLISHABLE_KEY, RC323_OWNER_TOKEN, RC323_CAREGIVER_TOKEN, RC323_OUTSIDER_TOKEN. Never put tokens in Git, shell history, screenshots, chat, or logs. The script rejects the known production project and requires explicit disposable staging confirmation and three distinct tokens. This is defense in depth, not proof that an arbitrary supplied project is disposable.
+3. `node tests/staging-cloud-qa.cjs` is a no-network dry run. `node tests/staging-cloud-qa.cjs --execute` performs 18 checks using synthetic measurements and attempts to delete its test records in finally; confirm cleanup in staging afterward. The script never prints response bodies or credentials. `--quota` adds 3 checks, consumes up to four quota slots, and requires a fresh family/minute and enough daily quota. It rejects results crossing the minute boundary. Verify daily limit and UTC rollover separately with staging SQL fixtures or clock-controlled database tests; do not change production clock or counters.
+4. Manually verify JWT expiry/revocation, provider privacy and billing settings, Google Vision with authorized de-identified images, actual authenticated browsers for both caregiver roles, logout/background behavior, and error recovery. Test database schema and role permissions explicitly; a passing HTTP test does not prove all policies are correct. No live OCR until environment settings, provider terms, quota and staging QA are approved.
+
+## Release gate
+- Existing SQL is a candidate: review direct INSERT permission (client can bypass UI checkbox confirmation), numeric rounding at database column precision, hard deletion policy, quota fixed-window bursts and session revocation. These are unresolved design/QA items, not verified fixes. Do not claim server can prove human review; it records user-attested provenance only.
+- Confirm staging tests and database security advisors, inspect full local diff, run real OCR and browser device QA, then request batch commit. Do not enable OCR or merge the draft PR yet.
+- Future RC33 should consume only persisted confirmed records, preserve nulls and measured units, and not produce clinical interpretation/percentiles without validated references.

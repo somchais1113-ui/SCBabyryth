@@ -1,0 +1,5 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),{config}=require('./staging-cloud-qa.cjs');
+const valid={RC323_DISPOSABLE_STAGING:'YES',RC323_STAGING_URL:'https://synthetic.supabase.co',RC323_STAGING_PROJECT:'synthetic',RC323_PUBLISHABLE_KEY:'sb_publishable_fake',RC323_OWNER_TOKEN:'a.b.c',RC323_CAREGIVER_TOKEN:'d.e.f',RC323_OUTSIDER_TOKEN:'g.h.i'};
+test('accept explicitly configured synthetic staging',()=>assert.equal(config(valid).base,valid.RC323_STAGING_URL));
+for(const [name,changes] of Object.entries({missing_opt_in:{RC323_DISPOSABLE_STAGING:''},production:{RC323_STAGING_URL:'https://bskmwuomldiwdbvxqgzh.supabase.co',RC323_STAGING_PROJECT:'bskmwuomldiwdbvxqgzh'},wrong_project:{RC323_STAGING_PROJECT:'other'},http:{RC323_STAGING_URL:'http://synthetic.supabase.co'},unexpected_host:{RC323_STAGING_URL:'https://synthetic.supabase.co.evil.example'},secret:{RC323_PUBLISHABLE_KEY:'sb_secret_fake'},duplicate_identity:{RC323_CAREGIVER_TOKEN:'a.b.c'},missing_token:{RC323_OUTSIDER_TOKEN:''},path:{RC323_STAGING_URL:'https://synthetic.supabase.co/path'}}))test('reject '+name,()=>assert.throws(()=>config({...valid,...changes})));

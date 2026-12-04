@@ -1,0 +1,60 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const E=require('../src/ultrasound-engine.js');global.rc32Engine=E;
+const {createHandler,jpegOK}=require('../api/ultrasound-ocr.js'),{merge,stripMetadata}=require('../src/ultrasound-ocr-client.js');
+const jpeg=fs.readFileSync(path.join(__dirname,'fixtures/ocr-synthetic.jpg')),image=jpeg.toString('base64');
+const uid='11111111-1111-4111-8111-111111111111',fid='22222222-2222-4222-8222-222222222222';
+const env={RC32_OCR_ENABLED:'1',RC32_SUPABASE_URL:'https://synthetic.supabase.co',RC32_SUPABASE_PUBLISHABLE_KEY:'test-public',RC32_VISION_API_KEY:'test-key'};
+const request=()=>({method:'POST',headers:{host:'local.example',origin:'https://local.example','sec-fetch-site':'same-origin','content-type':'application/json',authorization:'Bearer mock.jwt.token'},body:{consent:true,image}});
+function mock(opts={}){const calls=[];const fetcher=async(url,init)=>{calls.push({url,init});const reply=(v,status=200)=>new Response(JSON.stringify(v),{status,headers:{'Content-Type':'application/json'}});if(url.endsWith('/auth/v1/user'))return reply(opts.user??{id:uid,email_confirmed_at:'confirmed'},opts.authStatus??200);if(url.includes('/bc_family_members?'))return reply(opts.members??[{family_id:fid,user_id:uid,role:'caregiver'}],opts.memberStatus??200);if(url.endsWith('/rpc/bc322_ocr_reserve'))return reply(opts.quota??true,opts.quotaStatus??200);if(url.startsWith('https://vision.googleapis.com/')){if(opts.throwVision)throw Error('secret upstream details');return reply(opts.vision??{responses:[{fullTextAnnotation:{text:'SYNTHETIC PRIVATE LABEL\nEFW 0.42 kg\nBPD 42 mm\nGA 19w2d\nFHR 150 bpm'}}]},opts.visionStatus??200)}throw Error('unexpected endpoint')};return {calls,fetcher}}
+async function run({change=()=>{},opts={},config=env}={}){const m=mock(opts),req=request();change(req);const res={headers:{},setHeader(k,v){this.headers[k]=v},status(n){this.code=n;return this},json(v){this.body=v;return this}};await createHandler({env:config,fetcher:m.fetcher})(req,res);return {res,calls:m.calls}}
+const expect=async(args,code,error,visionCalls=0)=>{const {res,calls}=await run(args);assert.equal(res.code,code);assert.equal(res.body.error,error);assert.equal(calls.filter(c=>c.url.startsWith('https://vision.googleapis.com/')).length,visionCalls);assert.equal(res.headers['Cache-Control'],'private, no-store')};
+test('fresh synthetic JPEG accepted',()=>assert.equal(jpegOK(jpeg),true));
+test('EXIF segment rejected',()=>assert.equal(jpegOK(Buffer.concat([jpeg.subarray(0,2),Buffer.from([255,225,0,8,69,120,105,102,0,0]),jpeg.subarray(2)])),false));
+test('truncated JPEG rejected',()=>assert.equal(jpegOK(jpeg.subarray(0,-5)),false));
+test('method denied',()=>expect({change:r=>r.method='GET'},405,'method'));
+test('cross origin denied',()=>expect({change:r=>r.headers.origin='https://evil.example'},403,'origin'));
+test('cross-site header denied',()=>expect({change:r=>r.headers['sec-fetch-site']='cross-site'},403,'origin'));
+test('no authorization denied',()=>expect({change:r=>delete r.headers.authorization},401,'auth'));
+test('disabled by default',()=>expect({config:{}},503,'disabled'));
+test('consent required',()=>expect({change:r=>r.body.consent=false},400,'consent'));
+test('extra client family ID rejected',()=>expect({change:r=>r.body.fid=fid},400,'consent'));
+test('oversize blocked',()=>expect({change:r=>r.body.image='A'.repeat(1600004)},413,'size'));
+test('invalid base64 blocked',()=>expect({change:r=>r.body.image='!!!!'},400,'image'));
+test('JSON body parsing invalid',()=>expect({change:r=>r.body='{'},400,'body'));
+test('invalid token rejected',()=>expect({opts:{authStatus:401}},401,'auth'));
+test('unconfirmed user rejected',()=>expect({opts:{user:{id:uid}}},403,'membership'));
+test('no family rejected',()=>expect({opts:{members:[]}},403,'membership'));
+test('multiple families rejected',()=>expect({opts:{members:[{family_id:fid,user_id:uid,role:'owner'},{family_id:fid,user_id:uid,role:'caregiver'}]}},403,'membership'));
+test('other user rejected',()=>expect({opts:{members:[{family_id:fid,user_id:fid,role:'owner'}]}},403,'membership'));
+test('quota DB unavailable fails closed',()=>expect({opts:{quotaStatus:404}},503,'quota_unavailable'));
+test('exhausted quota blocked',()=>expect({opts:{quota:false}},429,'quota'));
+test('quota result must be boolean true',()=>expect({opts:{quota:'true'}},429,'quota'));
+test('successful OCR returns candidates only; normalized units and language hints',async()=>{const {res,calls}=await run();assert.equal(res.code,200);assert.deepEqual(res.body,{values:{efw_g:420,bpd_mm:42,ga_weeks:19,ga_days:2,fhr_bpm:150},conflicts:[]});assert.ok(!JSON.stringify(res.body).includes('PRIVATE'));assert.equal(calls.length,4);assert.deepEqual(JSON.parse(calls[2].init.body),{fid});assert.deepEqual(JSON.parse(calls[3].init.body).requests[0].features,[{type:'DOCUMENT_TEXT_DETECTION'}]);assert.deepEqual(JSON.parse(calls[3].init.body).requests[0].imageContext.languageHints,['th','en']);assert.equal(calls[3].init.headers.Authorization,undefined);assert.equal(calls[3].init.headers['x-goog-api-key'],'test-key');assert.equal(calls[3].init.redirect,'error')});
+test('upstream failure returns generic error',()=>expect({opts:{throwVision:true}},503,'unavailable',1));
+test('Google error in success envelope',()=>expect({opts:{vision:{responses:[{error:{message:'private error'}}]}}},502,'vision',1));
+test('Google rate limit',()=>expect({opts:{visionStatus:429}},429,'vision',1));
+test('OCR raw text length bounded',()=>expect({opts:{vision:{responses:[{fullTextAnnotation:{text:'x'.repeat(24001)}}]}}},422,'text_limit',1));
+test('unreadable values never inferred',async()=>{const {res}=await run({opts:{vision:{responses:[{fullTextAnnotation:{text:'EFW 400\nFHR 150\nBPD 4,2 cm'}}]}}});assert.deepEqual(res.body,{values:{},conflicts:[]})});
+test('merge complementary pages',()=>assert.deepEqual(merge([E.parse('EFW 420 g'),E.parse('BPD 4.2 cm')]),{values:{efw_g:420,bpd_mm:42},conflicts:[]}));
+test('merge consistent values across pages',()=>assert.deepEqual(merge([E.parse('BPD 4.2 cm'),E.parse('BPD 42 mm')]),{values:{bpd_mm:42},conflicts:[]}));
+test('different measurements conflict and never selected',()=>assert.deepEqual(merge([E.parse('EFW 420 g'),E.parse('EFW 440 g')]),{values:{},conflicts:['efw_g']}));
+test('conflict from one page blocks other page',()=>assert.deepEqual(merge([E.parse('EFW 420 g\nEFW 440 g'),E.parse('EFW 420 g')]),{values:{},conflicts:['efw_g']}));
+test('GA conflict removes both components',()=>assert.deepEqual(merge([E.parse('GA 19w2d'),E.parse('GA 19w3d')]),{values:{},conflicts:['ga']}));
+test('EDD conflict removes EDD',()=>assert.deepEqual(merge([E.parse('EDD 2027-04-20'),E.parse('EDD 2027-04-21')]),{values:{},conflicts:['edd']}));
+test('allow labelled date/sex candidates but exclude raw keys',()=>assert.deepEqual(merge([{values:{exam_date:'2026-12-04',sex:'male',raw:'private',efw_g:420},conflicts:[]}]),{values:{exam_date:'2026-12-04',sex:'male',efw_g:420},conflicts:[]}));
+test('candidate still requires per-field confirmation',()=>{const input={exam_date:'2026-12-03',efw_g:'420'};assert.equal(E.validate(input,{exam_date:true},'2026-12-04').ok,false);assert.equal(E.validate(input,{exam_date:true,efw_g:true},'2026-12-04').ok,true)});
+
+test('client removes ICC/EXIF segments before server validation',()=>{const marked=Buffer.concat([jpeg.subarray(0,2),Buffer.from([255,226,0,8,73,67,67,0,0,0]),Buffer.from([255,225,0,8,69,120,105,102,0,0]),jpeg.subarray(2)]);assert.equal(jpegOK(marked),false);const clean=Buffer.from(stripMetadata(marked.toString('base64')),'base64');assert.equal(jpegOK(clean),true);assert.ok(!clean.includes(Buffer.from('Exif')));assert.ok(!clean.includes(Buffer.from('ICC')))});
+
+test('reject metadata after entropy scan',()=>assert.equal(jpegOK(Buffer.concat([jpeg.subarray(0,-2),Buffer.from([255,225,0,8,69,120,105,102,0,0]),jpeg.subarray(-2)])),false));
+test('reject appended second image',()=>assert.equal(jpegOK(Buffer.concat([jpeg,jpeg])),false));
+test('reject arbitrary APP0 payload',()=>assert.equal(jpegOK(Buffer.concat([jpeg.subarray(0,2),Buffer.from([255,224,0,8,1,2,3,4,5,6]),jpeg.subarray(2)])),false));
+
+test('explicit exam date and fetal sex',()=>assert.deepEqual(E.parse('Exam Date 2026-12-03\nFetal Sex: female\nEFW 365 g'),{values:{efw_g:365,exam_date:'2026-12-03',sex:'female'},conflicts:[]}));
+test('ambiguous date and patient sex not inferred',()=>assert.deepEqual(E.parse('Exam Date 03/12/2026\nSex: female\nDOB 2001-02-03'),{values:{},conflicts:[]}));
+test('Thai explicit labels',()=>assert.deepEqual(E.parse('วันที่ตรวจ 2026-12-03\nเพศทารก: ชาย'),{values:{exam_date:'2026-12-03',sex:'male'},conflicts:[]}));
+test('invalid date not imported',()=>assert.deepEqual(E.parse('Exam Date 2026-02-30'),{values:{},conflicts:[]}));
+test('different exam dates prevent merging all values',()=>assert.deepEqual(merge([E.parse('Exam Date 2026-12-03\nEFW 365 g'),E.parse('Exam Date 2026-12-04\nBPD 50 mm')]),{values:{},conflicts:['exam_date']}));
+test('conflicting fetal sex prevents merging all values',()=>assert.deepEqual(merge([E.parse('Fetal Sex: male\nEFW 365 g'),E.parse('Fetal Sex: female\nBPD 50 mm')]),{values:{},conflicts:['sex']}));
+test('server returns explicit date sex, not personal identifier',async()=>{const {res}=await run({opts:{vision:{responses:[{fullTextAnnotation:{text:'Patient SYNTHETIC PRIVATE LABEL\nExam Date 2026-12-03\nFetal Sex: male\nEFW 365 g'}}]}}});assert.deepEqual(res.body,{values:{efw_g:365,exam_date:'2026-12-03',sex:'male'},conflicts:[]});assert.ok(!JSON.stringify(res.body).includes('PRIVATE'))});
