@@ -18,6 +18,9 @@ function parse(text){
    for(const m of line.matchAll(re)){if(m[1].includes(','))continue;const u=m[2].toLowerCase(),v=round(Number(m[1])*(u==='kg'?1000:u==='cm'?10:1));if(validNum(v,specs[k].max))push(k,v)}
   }
   for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])GA\s*[:=]?\s*(\d{1,2})\s*(?:w(?:k|eeks?)?)\s*(\d)\s*d(?:ays?)?(?![A-Za-z0-9])/gi)){const w=Number(m[1]),d=Number(m[2]);if(w<=45&&d<=6&&w*7+d<=315)push('ga',w*7+d)}
+  // Only explicitly labelled ISO dates and explicit fetal sex; never infer from image anatomy.
+  for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])(?:Exam\s*Date|Scan\s*Date|Study\s*Date|วันที่ตรวจ)\s*[:=]?\s*(\d{4}-\d{2}-\d{2})(?!\d)/gi))if(iso(m[1])&&m[1]>='2000-01-01'&&m[1]<='2100-01-01')push('exam_date',m[1]);
+  for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])(?:Fetal\s*Sex|Fetus\s*Sex|เพศทารก)\s*[:=]?\s*(male|female|ชาย|หญิง)(?![A-Za-z0-9\u0e00-\u0e7f])/gi))push('sex',/^(male|ชาย)$/i.test(m[1])?'male':'female');
   for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])EDD\s*[:=]?\s*(\d{4}-\d{2}-\d{2})(?!\d)/gi))if(eddDate(m[1]))push('edd',m[1]);
  }
  const values={},conflicts=[];

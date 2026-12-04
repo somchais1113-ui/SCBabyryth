@@ -692,37 +692,82 @@ const rc32Label=k=>rc32Labels[k]||window.rc32Engine.specs[k]?.label||(k==='ga'?'
 function rc32Field(k,type,extra=''){const e=window.rc32Engine,sp=e.specs[k];return '<div class="rc32-field">'+field(esc(rc32Label(k)+(sp?' ('+sp.unit+')':'')),k,'',type,extra)+'<label class="rc32-confirm"><input type="checkbox" name="confirm_'+k+'"> ตรวจเทียบรายงานแล้ว</label></div>'}
 function rc32Form(){
  if(!bcGateway.canUse())return;
- const E=window.rc32Engine,rid=crypto.randomUUID();let fromText=false;
- sheet('เพิ่มผลตรวจอัลตราซาวด์','<form class="rc32-form" autocomplete="off"><div class="notice">คัดลอกข้อความจาก OCR ของเครื่องหรือกรอกเอง ยังไม่เปิดอัปโหลดภาพ Google Vision · ไม่เก็บภาพหรือข้อความดิบในฐานข้อมูล</div><label for="rc32-raw">ข้อความจากรายงาน (หลายภาพได้ หากเป็นการตรวจครั้งเดียวและทารกคนเดียวกัน)</label><textarea id="rc32-raw" autocomplete="off" spellcheck="false" maxlength="24000" rows="4" placeholder="วางเฉพาะข้อความค่าที่วัดและหน่วย ไม่ต้องใส่ชื่อหรือเลขผู้ป่วย"></textarea><button type="button" class="outline full" data-rc32="parse">แยกค่าจากข้อความ</button><p class="muted" data-rc32-msg role="status">กรอกวันที่ตรวจจริง และตรวจยืนยันทีละค่า</p><div class="rc32-fields">'+rc32Field('exam_date','date','required min="2000-01-01" max="'+esc(p21Day())+'"')+rc32Field('ga_weeks','number','min="0" max="45" step="1"')+rc32Field('ga_days','number','min="0" max="6" step="1"')+rc32Field('edd','date')+'<div class="rc32-field">'+sel('เพศตามรายงาน','sex',[['','ไม่ระบุ'],['male','ชาย'],['female','หญิง'],['unspecified','ยังไม่ยืนยัน']],'')+'<label class="rc32-confirm"><input type="checkbox" name="confirm_sex"> ตรวจเทียบรายงานแล้ว</label></div>'+Object.entries(E.specs).map(([k,v])=>rc32Field(k,'number','min="0.001" max="'+v.max+'" step="0.001" inputmode="decimal"')).join('')+'</div><p class="muted">GA และ EDD เป็นค่าจากรายงานครั้งนี้ ไม่เปลี่ยนกำหนดคลอดในโปรไฟล์ · ช่องว่างคือไม่มีข้อมูล ไม่ใช่ศูนย์</p><button class="primary full" type="submit">บันทึกผลตรวจที่ยืนยันแล้ว · Cloud</button><p class="muted">ใช้สำหรับเก็บประวัติ ไม่ใช้ประเมินความปกติหรือวินิจฉัย</p></form>',async(fd,f)=>{
-  if(!bcGateway.canUse())return;
+ const E=window.rc32Engine,rid=crypto.randomUUID();let fromText=false,fromVision=false;
+ sheet('เพิ่มผลตรวจอัลตราซาวด์','<form class="rc32-form" autocomplete="off"><div class="notice">เลือกภาพหรือ PDF จากผลตรวจครั้งเดียว · ตรวจครอปและยินยอมก่อนส่ง OCR</div>'+window.rc322OCR.markup+'<label for="rc32-raw">ข้อความจากรายงาน (หลายภาพได้ หากเป็นการตรวจครั้งเดียวและทารกคนเดียวกัน)</label><textarea id="rc32-raw" autocomplete="off" spellcheck="false" maxlength="24000" rows="4" placeholder="วางเฉพาะข้อความค่าที่วัดและหน่วย ไม่ต้องใส่ชื่อหรือเลขผู้ป่วย"></textarea><button type="button" class="outline full" data-rc32="parse">แยกค่าจากข้อความ</button><p class="muted" data-rc32-msg role="status">กรอกวันที่ตรวจจริง และตรวจยืนยันทีละค่า</p><div class="rc32-fields">'+rc32Field('exam_date','date','required min="2000-01-01" max="'+esc(p21Day())+'"')+rc32Field('ga_weeks','number','min="0" max="45" step="1"')+rc32Field('ga_days','number','min="0" max="6" step="1"')+rc32Field('edd','date')+'<div class="rc32-field">'+sel('เพศตามรายงาน','sex',[['','ไม่ระบุ'],['male','ชาย'],['female','หญิง'],['unspecified','ยังไม่ยืนยัน']],'')+'<label class="rc32-confirm"><input type="checkbox" name="confirm_sex"> ตรวจเทียบรายงานแล้ว</label></div>'+Object.entries(E.specs).map(([k,v])=>rc32Field(k,'number','min="0.001" max="'+v.max+'" step="0.001" inputmode="decimal"')).join('')+'</div><p class="muted">GA และ EDD เป็นค่าจากรายงานครั้งนี้ ไม่เปลี่ยนกำหนดคลอดในโปรไฟล์ · ช่องว่างคือไม่มีข้อมูล ไม่ใช่ศูนย์</p><button class="primary full" type="submit">บันทึกผลตรวจที่ยืนยันแล้ว · Cloud</button><p class="muted">ใช้สำหรับเก็บประวัติ ไม่ใช้ประเมินความปกติหรือวินิจฉัย</p></form>',async(fd,f)=>{
+  if(!bcGateway.canUse()||f.dataset.rc322Busy==='1')return;
   const values={},confirmed={};for(const k of E.keys){values[k]=String(fd.get(k)??'').trim();confirmed[k]=fd.get('confirm_'+k)==='on'}
   const v=E.validate(values,confirmed,p21Day()),msg=f.querySelector('[data-rc32-msg]');
   if(!v.ok){msg.textContent='ตรวจสอบ: '+v.errors.map(k=>k.startsWith('confirm:')?'ยืนยัน '+rc32Label(k.slice(8)):rc32Label(k)).join(' · ');return}
-  try{await bcGateway.ultrasoundCreate({rid,...v.value,source:fromText?'ocr_text_review':'manual_review'});if(!bcGateway.canUse()||!f.isConnected)return;f.reset();toast('บันทึกผลตรวจแล้ว');await rc32History()}catch{if(f.isConnected)msg.textContent='ยังบันทึกไม่ได้ · ตรวจการเชื่อมต่อและการเปิดใช้ Cloud Ultrasound ก่อนลองใหม่ ข้อมูลไม่ได้บันทึกในเครื่อง'}
+  try{await bcGateway.ultrasoundCreate({rid,...v.value,reviewed:true,source:fromVision?'vision_ocr_review':fromText?'ocr_text_review':'manual_review'});if(!bcGateway.canUse()||!f.isConnected)return;f.reset();toast('บันทึกผลตรวจแล้ว');await rc32History()}catch{if(f.isConnected)msg.textContent='ยังบันทึกไม่ได้ · ตรวจการเชื่อมต่อและการเปิดใช้ Cloud Ultrasound ก่อนลองใหม่ ข้อมูลไม่ได้บันทึกในเครื่อง'}
  });
  const f=$('modal').querySelector('.rc32-form');if(!f)return;
+ const scanFirst=window.rc401ScanFirst.attach(f);
  f.addEventListener('input',e=>{const k=e.target.name;if(E.keys.includes(k))f.elements['confirm_'+k].checked=false});
+ function applyCandidates(p,kind){
+  const skipped=[],blocked=new Set(p.conflicts),msg=f.querySelector('[data-rc32-msg]');let applied=0;if(blocked.has('exam_date')||blocked.has('sex')){scanFirst.show(false);msg.textContent='วันที่ตรวจหรือเพศขัดแย้งกัน · กรุณาแยกรายงานก่อนนำเข้า';return}
+  const keys=k=>k==='ga'?['ga_weeks','ga_days']:[k];
+  for(const [k,v] of Object.entries(p.values)){const field=f.elements[k];if(!field)continue;if(field.value!==''&&field.value!==String(v))blocked.add(k.startsWith('ga_')?'ga':k)}
+  if(blocked.has('exam_date')||blocked.has('sex')){scanFirst.show(false);msg.textContent='ข้อมูลใหม่ขัดกับวันที่ตรวจหรือเพศที่กรอก · ไม่นำเข้า กรุณาตรวจรายงาน';return}
+  for(const k of blocked)for(const key of keys(k)){if(f.elements['confirm_'+key])f.elements['confirm_'+key].checked=false}
+  for(const [k,v] of Object.entries(p.values)){const field=f.elements[k];if(!field)continue;if(blocked.has(k)||k.startsWith('ga_')&&blocked.has('ga')){skipped.push(k);continue}field.value=String(v);f.elements['confirm_'+k].checked=false;applied++}
+  if(applied){if(kind==='vision')fromVision=true;else fromText=true}scanFirst.show(false);
+  msg.textContent='นำเข้า '+applied+' ช่อง · ตรวจเทียบต้นฉบับและยืนยันทุกค่า'+(blocked.size||skipped.length?' · ค่าขัดแย้ง/มีข้อมูลเดิม: '+[...new Set([...blocked,...skipped])].map(rc32Label).join(', ')+' (ตรวจและกรอกเอง)':'');
+ }
  f.querySelector('[data-rc32="parse"]').addEventListener('click',()=>{
-  const raw=f.querySelector('#rc32-raw'),msg=f.querySelector('[data-rc32-msg]');try{
-   const p=E.parse(raw.value),skipped=[];for(const [k,v] of Object.entries(p.values)){const field=f.elements[k];if(!field)continue;if(field.value!==''&&field.value!==String(v)){skipped.push(k);continue}field.value=String(v);f.elements['confirm_'+k].checked=false}
-   for(const k of p.conflicts){for(const key of k==='ga'?['ga_weeks','ga_days']:[k])if(f.elements['confirm_'+key])f.elements['confirm_'+key].checked=false}
-   fromText=fromText||Object.keys(p.values).length>0;raw.value='';
-   msg.textContent='แยกได้ '+Object.keys(p.values).length+' ช่อง · กรุณาตรวจเทียบรายงานเดิม'+(p.conflicts.length||skipped.length?' · ค่าขัดแย้ง/มีข้อมูลเดิม: '+[...p.conflicts,...skipped].map(rc32Label).join(', ')+' (ตรวจและกรอกเอง)':'');
-  }catch{msg.textContent='อ่านข้อความไม่ได้หรือยาวเกินกำหนด'}
+  if(f.dataset.rc322Busy==='1')return;
+  const raw=f.querySelector('#rc32-raw'),msg=f.querySelector('[data-rc32-msg]');try{const p=E.parse(raw.value);raw.value='';applyCandidates(p,'text')}catch{msg.textContent='อ่านข้อความไม่ได้หรือยาวเกินกำหนด'}
  });
+ window.rc322OCR.attach(f,{scan:(image,signal)=>bcGateway.ultrasoundOCR(image,signal),apply:p=>{if(bcGateway.canUse()&&f.isConnected)applyCandidates(p,'vision')}});
 }
-function rc32Row(r){const E=window.rc32Engine;const metrics=Object.entries(E.specs).filter(([k])=>r[k]!=null).map(([k,v])=>'<div><small>'+esc(v.label)+'</small><b>'+esc(r[k])+' '+esc(v.unit)+'</b></div>').join('');return '<article class="card rc32-record"><div class="row between"><strong>'+esc(fmtDate(r.exam_date))+'</strong><small class="muted">'+(r.source==='ocr_text_review'?'ตรวจทานจากข้อความ OCR':'กรอกและยืนยันเอง')+'</small></div><p class="muted">'+(r.ga_days!=null?'GA '+Math.floor(r.ga_days/7)+'w '+r.ga_days%7+'d · ':'')+(r.edd?'EDD '+esc(fmtDate(r.edd))+' · ':'')+(r.sex==='male'?'ชาย':r.sex==='female'?'หญิง':'ไม่ระบุเพศ')+'</p><div class="rc32-metrics">'+metrics+'</div>'+(r.created_by===bcAccount.id?'<button class="outline" type="button" data-rc32="remove" data-id="'+esc(r.id)+'">ลบผลตรวจนี้</button>':'')+'</article>'}
+function rc32Row(r){const E=window.rc32Engine;const metrics=Object.entries(E.specs).filter(([k])=>r[k]!=null).map(([k,v])=>'<div><small>'+esc(v.label)+'</small><b>'+esc(r[k])+' '+esc(v.unit)+'</b></div>').join('');return '<article class="card rc32-record"><div class="row between"><strong>'+esc(fmtDate(r.exam_date))+'</strong><small class="muted">'+(r.source==='vision_ocr_review'?'ตรวจทานจาก Google Vision':r.source==='ocr_text_review'?'ตรวจทานจากข้อความ OCR':'กรอกและยืนยันเอง')+'</small></div><p class="muted">'+(r.ga_days!=null?'GA '+Math.floor(r.ga_days/7)+'w '+r.ga_days%7+'d · ':'')+(r.edd?'EDD '+esc(fmtDate(r.edd))+' · ':'')+(r.sex==='male'?'ชาย':r.sex==='female'?'หญิง':'ไม่ระบุเพศ')+'</p><div class="rc32-metrics">'+metrics+'</div>'+(r.created_by===bcAccount.id?'<button class="outline" type="button" data-rc32="remove" data-id="'+esc(r.id)+'">ลบผลตรวจนี้</button>':'')+'</article>'}
 async function rc32History(){
  if(!bcGateway.canUse())return;
- sheet('Baby Growth · Ultrasound','<div class="rc32-history"><div class="row between"><span class="tag">Family Cloud</span><button class="primary" type="button" data-rc32="new">+ เพิ่มผลตรวจ</button></div><p class="muted">ค่าที่ผู้ใช้ยืนยันแล้ว · ไม่ใช่ผลวินิจฉัย</p><div data-rc32-list role="status">กำลังอ่านข้อมูลร่วมกัน…</div><button class="outline full" type="button" data-rc32="history">รีเฟรชประวัติ</button></div>');
+ sheet('Baby Growth · Ultrasound','<div class="rc32-history"><div class="row between"><span class="tag">Family Cloud</span><button class="primary" type="button" data-rc32="new">+ เพิ่มผลตรวจ</button></div><p class="muted">ค่าที่ผู้ใช้ยืนยันแล้ว · ไม่ใช่ผลวินิจฉัย</p><div data-rc38-hub></div><h3>ประวัติผลตรวจ</h3><div data-rc32-list role="status">กำลังอ่านข้อมูลร่วมกัน…</div><button class="outline full" type="button" data-rc32="history">รีเฟรชประวัติ</button></div>');
  const el=$('modal').querySelector('[data-rc32-list]');
- try{const r=await bcGateway.ultrasoundRead();if(!el?.isConnected||!bcGateway.canUse())return;el.innerHTML=r.rows.map(rc32Row).join('')||'<p class="muted">ยังไม่มีผลตรวจที่บันทึก</p>';if(r.more)el.insertAdjacentHTML('beforeend','<p class="muted">แสดง 100 รายการล่าสุด</p>')}catch{if(el?.isConnected)el.textContent='ยังอ่าน Cloud Ultrasound ไม่ได้ · อาจยังไม่ได้เปิดใช้ฐานข้อมูลหรือการเชื่อมต่อขัดข้อง'}
+ try{const r=await bcGateway.ultrasoundRead();if(!el?.isConnected||!bcGateway.canUse())return;window.rc38Hub.mount($('modal').querySelector('[data-rc38-hub]'),r);el.innerHTML=r.rows.map(rc32Row).join('')||'<p class="muted">ยังไม่มีผลตรวจที่บันทึก</p>';if(r.more)el.insertAdjacentHTML('beforeend','<p class="muted">แสดง 100 รายการล่าสุด</p>')}catch{if(el?.isConnected)el.textContent='ยังอ่าน Cloud Ultrasound ไม่ได้ · อาจยังไม่ได้เปิดใช้ฐานข้อมูลหรือการเชื่อมต่อขัดข้อง'}
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rc32]');if(!b||b.dataset.rc32==='parse')return;e.preventDefault();e.stopImmediatePropagation();if(!bcGateway.canUse())return;if(b.dataset.rc32==='history')await rc32History();else if(b.dataset.rc32==='new')rc32Form();else if(b.dataset.rc32==='remove'&&/^[0-9a-f-]{36}$/i.test(b.dataset.id||'')&&confirm('ลบผลตรวจที่คุณบันทึกจาก Cloud?')){try{const ok=await bcGateway.ultrasoundRemove(b.dataset.id);if(ok!==true)throw Error('not found');if(bcGateway.canUse())await rc32History()}catch{toast('ยังลบไม่ได้ · ตรวจการเชื่อมต่อและสิทธิ์')}}},true);
 
 const p22Home=home,p22Schedule=schedule;
 home=function(){const pregnant=p21Local?p18Active():p21Data?.profile?.lifecycle==='pregnancy'||(!p21Data&&p18Active());return rc27Card()+(pregnant?'<button class="ryth-today-shortcut" data-rc29="today"><span class="ryth-shortcut-icon">'+rc31Icon('dashboard')+'</span><span><strong>Today · ภาพรวมวันนี้</strong><small>อายุครรภ์ · น้ำหนัก · นัดหมาย · ลูกดิ้น</small></span>'+icon('chev')+'</button>'+rc32Entry()+p22Home():p22Quick()+rc238Home()+p22Home())};
 const rc238PreviousFamily=familyHub;familyHub=function(){return rc238Panel()+rc32Entry()+rc238PreviousFamily()};
+
+/* RC.37 — keep shared lifecycle separate from Local Baby Care. */
+function rc37Model(){return window.rc37Newborn.model(p21Data?.profile,p21Day(),{fresh:p21Fresh&&!p21Busy,role:bcAccount?.role,local:p21Local})}
+function rc37Panel(){return window.rc37Newborn.card(rc37Model())}
+function rc37BirthForm(){
+ if(!p21Allowed())return;
+ const before=rc37Model();if(!before.canTransition)return toast('เจ้าของครอบครัวเท่านั้น · ต้องรีเฟรช Cloud ก่อน');
+ sheet('บันทึกวันคลอดจริง · Family Cloud',window.rc37Newborn.form(before,p21Day()),async(fd,f)=>{
+  if(!bcGateway.canUse()||!f.isConnected||p21Busy)return;
+  const msg=f.querySelector('[data-rc37-message]'),btn=f.querySelector('button[type=submit]');
+  const current=rc37Model();
+  if(!current.canTransition||current.version!==before.version){msg.textContent='ข้อมูลเปลี่ยนแล้ว · ปิดฟอร์มและรีเฟรช Cloud ก่อน';return}
+  const v=window.rc37Newborn.validate(current,String(fd.get('birth')||''),fd.get('confirm')==='on',p21Day());
+  if(!v.ok){msg.textContent='ตรวจสอบวันคลอดจริงและยืนยันข้อมูล · ไม่เขียนทับวันเกิดเดิม';return}
+  p21Busy=true;btn.disabled=true;msg.textContent='กำลังบันทึกข้อมูลร่วมกัน…';
+  try{
+   const version=await bcGateway.birthTransition(v.payload);
+   if(!bcGateway.canUse()||!f.isConnected)return;
+   p21Fresh=false;
+   if(!Number.isSafeInteger(version)||version!==before.version+1)throw Error('Unexpected version');
+   const loaded=await p21Load(true);
+   if(!bcGateway.canUse()||!f.isConnected)return;
+   if(!loaded||p21Data?.profile?.lifecycle!=='baby'||p21Data.profile.birth_date!==v.payload.birth_arg)throw Error('Unverified transition');
+   close();page='home';render();toast('บันทึกวันคลอดร่วมกันแล้ว');
+  }catch{
+   p21Fresh=false;
+   if(f.isConnected)msg.textContent='ยังยืนยันผลการบันทึกไม่ได้ · ปิดฟอร์มและรีเฟรช Cloud ตรวจวันคลอดก่อนลองใหม่ (ระบบอาจบันทึกแล้ว)';
+  }finally{p21Busy=false;if(f.isConnected)btn.disabled=false;p21Label()}
+ });
+}
+const rc37PreviousHome=home;
+home=function(){const m=rc37Model();if(m.phase==='baby')return rc27Card()+rc37Panel()+rc238Home()+p22Quick()+p21Buttons();return rc37PreviousHome()+(m.phase==='pregnancy'?rc37Panel():'')};
+const rc37PreviousFamily=familyHub;
+familyHub=function(){return rc37Panel()+rc37PreviousFamily()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rc37]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(!bcGateway.canUse())return;const k=b.dataset.rc37;if(k==='birth')rc37BirthForm();else if(rc37Model().phase==='baby'){
+ if(['milk','sleep','diaper'].includes(k)){if(!confirm('บันทึกนี้เป็นข้อมูล Local ในเครื่องนี้เท่านั้น ต้องการดำเนินการต่อ?'))return;openLog(k)}else if(k==='childhealth'){page='childhealth';close();render()}else if(k==='ultrasound')void rc32History();else if(['journal','appointments'].includes(k)&&p21Allowed()){const type=k==='journal'?'pregnancy_log':'event';sheet(k==='journal'?'ประวัติบันทึกคุณแม่ · Cloud':'นัดหมายเดิม · Cloud',p21Rows(type,true)+(p21Data.more?'<p class="muted">แสดงสูงสุด 100 รายการล่าสุดต่อประเภท</p>':''))}
+}},true);
 
 /* RC.29.1 — compact month + selected-day agenda; existing sources and editing routes. */
 function rc301MonthDays(day){const first=day.slice(0,7)+'-01',d=new Date(first+'T00:00:00Z'),n=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate(),offset=(d.getUTCDay()+6)%7;return Array.from({length:Math.ceil((offset+n)/7)*7},(_,i)=>({date:rc237Offset(first,i-offset),inside:i>=offset&&i<offset+n}))}

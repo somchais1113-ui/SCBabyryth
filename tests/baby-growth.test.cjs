@@ -1,0 +1,17 @@
+'use strict';const {test}=require('node:test'),a=require('node:assert/strict'),G=require('../src/baby-growth.js');
+const row=(id,date,efw,extra={})=>({id,exam_date:date,source:'manual_review',efw_g:efw,ga_days:130,...extra});
+const norm=r=>G.normalize(r).rows;const series=r=>G.series(norm(r),'efw_g');
+test('sort chronologically and preserve null',()=>{const r=norm([row('b','2026-12-02',400),row('a','2026-11-01',200)]);a.equal(r[0].id,'a');a.equal(r[0].hc_mm,null)});
+test('all six metrics, units and no percentiles',()=>{a.equal(Object.keys(G.metrics).length,6);a.equal(G.metrics.efw_g.unit,'g');a.equal(G.metrics.fhr_bpm.unit,'bpm');a.equal(G.metrics.hc_mm.unit,'mm')});
+test('empty chart and latest',()=>{const s=series([]);a.equal(s.latestDate,null);a.match(G.chart(s,'efw_g'),/ยังไม่มี/)});
+test('single point no fabricated trend',()=>{const s=series([row('a','2026-12-01',300)]);a.equal(s.segments.length,0);a.equal(s.points.length,1);a.match(G.chart(s,'efw_g'),/<circle/)});
+test('missing measurement breaks line',()=>{const s=series([row('a','2026-10-01',200),row('b','2026-11-01',null,{hc_mm:150}),row('c','2026-12-01',400)]);a.equal(s.points.length,2);a.equal(s.segments.length,0)});
+test('same day duplicates not assigned fake order or averaged',()=>{const s=series([row('a','2026-12-01',300),row('b','2026-12-01',400)]);a.equal(s.latest.length,2);a.equal(s.segments.length,0);a.equal(s.sameDay,true)});
+test('reject zero negative string and out-of-range',()=>{const r=G.normalize([row('a','2026-12-01',0),row('b','2026-12-01',-3),row('c','2026-12-01','300'),row('d','2026-12-01',10001)]);a.equal(r.omitted,4)});
+test('invalid date unknown provenance duplicate id omitted',()=>{const r=G.normalize([row('a','2026-02-30',300),row('b','2026-12-01',300,{source:'unknown'}),row('c','2026-12-01',300),row('c','2026-12-02',400)]);a.equal(r.omitted,4);a.equal(r.rows.length,0)});
+test('GA missing not inferred from date or EDD',()=>{a.equal(norm([row('a','2026-12-01',300,{ga_days:null,edd:'2027-05-01'})])[0].ga,null)});
+test('range anchored to latest exam, inclusive',()=>{const s=G.series(norm([row('a','2026-10-01',200),row('b','2026-11-02',300),row('c','2026-12-01',400)]),'efw_g','30');a.deepEqual(s.points.map(p=>p.id),['b','c'])});
+test('latest missing measurement retains actual earlier date',()=>{const s=series([row('a','2026-11-01',200),row('b','2026-12-01',null,{hc_mm:150})]);a.equal(s.latestDate,'2026-11-01')});
+test('real date spacing not equidistant categories',()=>{const s=series([row('a','2026-11-01',100),row('b','2026-11-02',120),row('c','2026-12-01',300)]);const p=[...G.chart(s,'efw_g').matchAll(/<circle cx="([\d.]+)"/g)].map(x=>+x[1]);a.ok(p[1]-p[0]<p[2]-p[1]);a.equal(s.segments.length,2)});
+test('no HTML injection from row id or raw text',()=>{const s=series([row('<script>alert(1)</script>','2026-12-01',300,{raw:'<img src=x>'})]);a.doesNotMatch(G.chart(s,'efw_g'),/<script|<img/)});
+test('invalid key and range rejected',()=>{a.throws(()=>G.series([],'unknown'));a.throws(()=>G.series([],'efw_g','999'))});

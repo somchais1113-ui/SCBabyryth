@@ -1,0 +1,17 @@
+'use strict';const {test}=require('node:test'),a=require('node:assert/strict'),A=require('../src/baby-anatomy.js');
+const row=(id,date,extra={})=>({id,exam_date:date,source:'manual_review',ga_days:140,bpd_mm:45,hc_mm:170,ac_mm:140,fl_mm:30,...extra});
+const m=(rows,more=false)=>A.model({rows,more});
+test('four explicit educational regions',()=>a.deepEqual(Object.keys(A.regions),['bpd_mm','hc_mm','ac_mm','fl_mm']));
+test('latest unique visit selected',()=>{const x=m([row('a','2026-11-01'),row('b','2026-12-01')]);a.equal(x.selected,0);a.equal(x.rows[0].id,'b')});
+test('multiple visits on latest date require explicit choice',()=>a.equal(m([row('a','2026-12-01'),row('b','2026-12-01')]).selected,-1));
+test('empty history has no selected visit',()=>{const x=m([]);a.equal(x.selected,-1);a.equal(A.measurement(x,-1,'bpd_mm'),null)});
+test('selected visit stays separate from other dates',()=>{const x=m([row('a','2026-11-01',{bpd_mm:35}),row('b','2026-12-01',{bpd_mm:50})]);a.equal(A.measurement(x,1,'bpd_mm').value,35)});
+test('missing metric does not fall back to earlier visit',()=>{const x=m([row('a','2026-11-01'),row('b','2026-12-01',{fl_mm:null})]);a.equal(A.measurement(x,0,'fl_mm').value,null)});
+test('GA missing remains null',()=>a.equal(A.measurement(m([row('a','2026-12-01',{ga_days:null,edd:'2027-04-01'})]),0,'hc_mm').ga,null));
+test('bad provenance and dates omitted',()=>{const x=m([row('a','2026-02-30'),row('b','2026-12-01',{source:'unknown'})]);a.equal(x.omitted,2)});
+test('truncation retained',()=>a.equal(m([],true).more,true));
+test('out of range index does not leak data',()=>a.equal(A.measurement(m([row('a','2026-12-01')]),4,'ac_mm'),null));
+test('unknown region refused',()=>a.throws(()=>A.measurement(m([]),0,'__proto__')));
+test('all four illustration states and measurement diagrams labeled',()=>{for(const k of Object.keys(A.regions)){a.match(A.figure(k),/ไม่ใช่ภาพลูกจริง/);a.match(A.detail(k),/ไม่ใช่ตำแหน่งวัดจริง/);a.doesNotMatch(A.figure(k),/NaN|undefined/)}});
+test('BPD and HC share head region but different explanatory diagram',()=>{a.equal(A.regions.bpd_mm.part,A.regions.hc_mm.part);a.notEqual(A.detail('bpd_mm'),A.detail('hc_mm'))});
+test('no patient-specific geometry or numeric reconstruction',()=>{const before=A.figure('ac_mm');m([row('a','2026-12-01',{ac_mm:180})]);a.equal(A.figure('ac_mm'),before)});
