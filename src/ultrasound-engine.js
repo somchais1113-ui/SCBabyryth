@@ -4,6 +4,7 @@
 const specs=Object.freeze({efw_g:{label:'EFW · น้ำหนักโดยประมาณ',unit:'g',max:10000},fhr_bpm:{label:'FHR · อัตราการเต้นหัวใจ',unit:'bpm',max:500},bpd_mm:{label:'BPD · ความกว้างศีรษะ',unit:'mm',max:1000},hc_mm:{label:'HC · รอบศีรษะ',unit:'mm',max:2000},ac_mm:{label:'AC · รอบท้อง',unit:'mm',max:2000},fl_mm:{label:'FL · ความยาวกระดูกต้นขา',unit:'mm',max:1000}});
 const keys=['exam_date','ga_weeks','ga_days','edd','sex',...Object.keys(specs)];
 const iso=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+const eddDate=v=>iso(v)&&v>='2000-01-01'&&v<='2100-01-01';
 const round=n=>Math.round(n*1000)/1000;
 const validNum=(v,max)=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=max&&round(v)===v;
 function parse(text){
@@ -17,7 +18,7 @@ function parse(text){
    for(const m of line.matchAll(re)){if(m[1].includes(','))continue;const u=m[2].toLowerCase(),v=round(Number(m[1])*(u==='kg'?1000:u==='cm'?10:1));if(validNum(v,specs[k].max))push(k,v)}
   }
   for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])GA\s*[:=]?\s*(\d{1,2})\s*(?:w(?:k|eeks?)?)\s*(\d)\s*d(?:ays?)?(?![A-Za-z0-9])/gi)){const w=Number(m[1]),d=Number(m[2]);if(w<=45&&d<=6&&w*7+d<=315)push('ga',w*7+d)}
-  for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])EDD\s*[:=]?\s*(\d{4}-\d{2}-\d{2})(?!\d)/gi))if(iso(m[1]))push('edd',m[1]);
+  for(const m of line.matchAll(/(?:^|[^A-Za-z0-9_])EDD\s*[:=]?\s*(\d{4}-\d{2}-\d{2})(?!\d)/gi))if(eddDate(m[1]))push('edd',m[1]);
  }
  const values={},conflicts=[];
  for(const [k,a] of Object.entries(hits)){const u=[...new Set(a)];if(u.length!==1){conflicts.push(k);continue}if(k==='ga'){values.ga_weeks=Math.floor(u[0]/7);values.ga_days=u[0]%7}else values[k]=u[0]}
@@ -26,7 +27,7 @@ function parse(text){
 function validate(input,confirmed,today){
  const errors=[],out={};if(!iso(today))throw Error('invalid_today');
  if(!iso(input.exam_date)||input.exam_date<'2000-01-01'||input.exam_date>today)errors.push('exam_date');else out.exam_date=input.exam_date;
- for(const k of ['edd','sex'])if(input[k]!=null&&input[k]!==''){if(k==='edd'?!iso(input[k]):!['male','female','unspecified'].includes(input[k]))errors.push(k);else out[k]=input[k]}
+ for(const k of ['edd','sex'])if(input[k]!=null&&input[k]!==''){if(k==='edd'?!eddDate(input[k]):!['male','female','unspecified'].includes(input[k]))errors.push(k);else out[k]=input[k]}
  const has=v=>v!==''&&v!==null&&v!==undefined;
  const w=input.ga_weeks,d=input.ga_days;if(has(w)||has(d)){if(!has(w)||!has(d)||!/^\d{1,2}$/.test(String(w))||!/^\d$/.test(String(d))||Number(w)>45||Number(d)>6||Number(w)*7+Number(d)>315)errors.push('ga');else{out.ga_weeks=Number(w);out.ga_days=Number(d)}}
  for(const [k,s] of Object.entries(specs))if(has(input[k])){const raw=String(input[k]);const n=Number(raw);if(!/^\d+(?:\.\d{1,3})?$/.test(raw)||!validNum(n,s.max))errors.push(k);else out[k]=n}
