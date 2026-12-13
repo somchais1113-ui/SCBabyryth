@@ -1,0 +1,3 @@
+# RC.41 — Little Dreams / Sleep Focus
+
+Original 9Rythee illustration and sleep-focused interface. Reuses account-local s.sleep and s.logs, existing schema and save guard. No Cloud sleep sync, camera sensing, predictions or medical targets. Sleep duration uses local calendar-day clipping and union of intervals to avoid double counting; active elapsed persists through app reopen via existing storage. Awake duration is time since last completed recorded sleep only. No assumption when no record. Manual past logs remain supported. Newborn Home and Care panel; existing sleep button opens focus sheet. 16 synthetic assertions; syntax checks. Full authenticated browser/device and service worker QA pending. No database change.
